@@ -456,6 +456,7 @@ body {
     border: 1px solid var(--line);
     border-radius: 0;
     line-height: 0;
+    /* removes the gap under the image */
     transition: border-color 0.15s ease;
 }
 
@@ -467,6 +468,75 @@ body {
 
 .banner-link:hover {
     border-color: #ffffff;
+}
+
+/* member projects */
+.content-section[hidden] {
+    display: none;
+}
+
+.slider {
+    margin-top: 16px;
+}
+
+.slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-track:focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.slider-track .slide {
+    flex: 0 0 100%;
+    margin-top: 0;
+    scroll-snap-align: start;
+}
+
+.slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.slider-controls[hidden] {
+    display: none;
+}
+
+.slider-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    color: var(--ink);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.slider-btn:hover,
+.slider-btn:focus-visible {
+    color: #0f1214;
+    background-color: #ffffff;
+    border-color: #ffffff;
+    outline: none;
+}
+
+.slider-count {
+    font-size: var(--fs-xs);
+    color: var(--muted);
 }
 
 /* responsive */

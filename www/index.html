@@ -104,12 +104,6 @@
                     forward.
                 </p>
                 <p>
-                    Contributions stack up over time. Stay involved long enough and you may be invited to join the main
-                    team and take responsibility for parts of the community and its projects. We'd rather let that
-                    happen naturally, as people show that they're willing to help and look after the place, than hand
-                    out roles on day one.
-                </p>
-                <p>
                     <span class="bold">Right now, our wiki is the only thing open for contributions.</span> It's a
                     curated collection of resources for learning low-level programming, and you can find it on the
                     <a class="inline-link" href="wiki.html">Wiki</a> page. Want to contribute? Refer to the
@@ -178,12 +172,10 @@
             var URL = "https://discord.com/api/guilds/" + GUILD_ID + "/widget.json";
             var CACHE_KEY = "nira-discord-widget";
             var CACHE_MS = 5 * 60 * 1000;
-
-            // Discord's widget data has no "bot" flag, so bots are hidden by name.
-            // Add any other bot's display name here (case-insensitive).
             var BOTS = [
                 "carl-bot", "chillbot", "wick", "statbot", "jockie music",
-                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit", "compiler"
+                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit", "compiler",
+                "color-chan"
             ];
 
             var box = document.getElementById("discord-widget");

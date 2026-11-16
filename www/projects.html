@@ -32,8 +32,24 @@
     <main class="page">
         <div class="page-inner">
             <h1 class="page-title">Projects</h1>
+            <section class="content-section" id="member-projects" hidden>
+                <h2 class="content-heading">Member Projects</h2>
+                <p>
+                    Notable Projects built by our members.
+                </p>
+                <div class="slider" aria-roledescription="carousel" aria-label="Member projects">
+                    <div class="slider-track" id="slider-track" tabindex="0"></div>
+                    <div class="slider-controls" id="slider-controls">
+                        <button class="slider-btn" id="slider-prev" type="button" aria-label="Previous project">&larr;
+                            Prev</button>
+                        <span class="slider-count" id="slider-count" aria-live="polite"></span>
+                        <button class="slider-btn" id="slider-next" type="button" aria-label="Next project">Next
+                            &rarr;</button>
+                    </div>
+                </div>
+            </section>
             <section class="content-section">
-                <h2 class="content-heading">CPU Raytracer</h2>
+                <h2 class="content-heading">Community Projects</h2>
                 <p>
                     A community project to build CPU-based ray tracers following Peter Shirley’s Ray Tracing in One
                     Weekend books, with everyone creating their own implementation.
@@ -44,6 +60,8 @@
                         alt="nira-community/cpu-raytracer on GitHub" loading="lazy">
                 </a>
             </section>
+
+
         </div>
     </main>
 
@@ -58,6 +76,81 @@
             <p class="copyright">&copy; Nira 2026</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var REPOS = [
+                "https://github.com/pankaspe/nordend-fm",
+                "https://github.com/darshan2456/C_DSA_interactive_suite",
+                "https://github.com/Juanperias/sv39-rs",
+            ];
+
+            var section = document.getElementById("member-projects");
+            var track = document.getElementById("slider-track");
+            var controls = document.getElementById("slider-controls");
+            var prev = document.getElementById("slider-prev");
+            var next = document.getElementById("slider-next");
+            var count = document.getElementById("slider-count");
+            if (!section || !track) return;
+
+            var seen = {};
+            REPOS.forEach(function (link) {
+                var parts;
+                try { parts = new window.URL(link).pathname.split("/").filter(Boolean); } catch (e) { return; }
+                if (parts.length < 2) return;
+
+                var slug = parts[0] + "/" + parts[1];
+                if (seen[slug.toLowerCase()]) return;
+                seen[slug.toLowerCase()] = true;
+
+                var a = document.createElement("a");
+                a.className = "banner-link slide";
+                a.href = "https://github.com/" + slug;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.setAttribute("aria-label", slug);
+
+                var img = document.createElement("img");
+                img.src = "https://opengraph.githubassets.com/1/" + slug;
+                img.alt = slug + " on GitHub";
+                img.width = 1200;
+                img.height = 600;
+                if (track.children.length) img.loading = "lazy";
+
+                a.appendChild(img);
+                track.appendChild(a);
+            });
+
+            var n = track.children.length;
+            if (!n) return;
+            section.hidden = false;
+            if (n === 1) { controls.hidden = true; return; }
+
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var ticking = false;
+
+            function current() { return Math.round(track.scrollLeft / track.clientWidth); }
+            function update() { count.textContent = (current() + 1) + " / " + n; }
+            function go(i) {
+                i = (i + n) % n;
+                track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+            }
+
+            prev.addEventListener("click", function () { go(current() - 1); });
+            next.addEventListener("click", function () { go(current() + 1); });
+            track.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+                if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+            });
+            track.addEventListener("scroll", function () {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function () { update(); ticking = false; });
+            });
+
+            update();
+        })();
+    </script>
 
 </body>
 
