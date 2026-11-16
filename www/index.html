@@ -110,12 +110,22 @@
                     out roles on day one.
                 </p>
                 <p>
-                    Want to contribute to a project? Start with our GitHub repositories.
-                    <span class="bold">A project is open for contributions when it has a separate "Contributing"
-                        section next to its README, or when the contribution guidelines are written in the README
-                        itself.</span> Those guidelines tell you how the project accepts contributions and what you
+                    <span class="bold">Right now, our wiki is the only thing open for contributions.</span> It's a
+                    curated collection of resources for learning low-level programming, and you can find it on the
+                    <a class="inline-link" href="wiki.html">Wiki</a> page. Want to contribute? Refer to the
+                    contribution guidelines in its
+                    <a class="inline-link"
+                        href="https://github.com/nira-community/awesome-low-level?tab=contributing-ov-file"
+                        target="_blank" rel="noopener">GitHub repository</a>. They tell you how it accepts contributions
+                    and what you
                     should do before submitting one.
                 </p>
+
+                <div id="contributors-sentinel"></div>
+                <div class="contributors" id="contributors" hidden>
+                    <div class="contributors-head">Wiki Contributors</div>
+                    <ul class="contributor-list" id="contributor-list"></ul>
+                </div>
             </section>
 
             <section class="content-section">
@@ -133,15 +143,14 @@
                 <div class="discord-widget" id="discord-widget" hidden>
                     <div class="dw-head">
                         <span class="dw-count"><span id="dw-count">0</span> members online</span>
-                        <a class="inline-link" href="https://discord.gg/YZRknMKn2K" target="_blank" rel="noopener">Join
+                        <a class="inline-link" href="https://discord.gg/tJXJH6EPUA" target="_blank" rel="noopener">Join
                             Discord</a>
                     </div>
                     <ul class="dw-list" id="dw-list"></ul>
                 </div>
 
                 <p>
-                    Nira lives on our <a class="inline-link" href="https://discord.gg/YZRknMKn2K" target="_blank"
-                        rel="noopener">Discord server</a>. Before you join, please take a look at our
+                    Nira lives on our Discord server. Before you join, please take a look at our
                     <a class="inline-link" href="policies.html">policies</a>. They explain how the community works and
                     what we expect from its members, so we can all make Nira a better place together.
                 </p>
@@ -154,7 +163,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <nav class="footer-links">
-                <a href="https://discord.gg/YZRknMKn2K" target="_blank" rel="noopener">Discord</a>
+                <a href="https://discord.gg/tJXJH6EPUA" target="_blank" rel="noopener">Discord</a>
                 <a href="https://github.com/nira-community" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://www.linkedin.com/company/nira-community" target="_blank" rel="noopener">Linkedin</a>
             </nav>
@@ -174,7 +183,7 @@
             // Add any other bot's display name here (case-insensitive).
             var BOTS = [
                 "carl-bot", "chillbot", "wick", "statbot", "jockie music",
-                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit"
+                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit", "compiler"
             ];
 
             var box = document.getElementById("discord-widget");
@@ -242,6 +251,88 @@
             }
 
             load();
+        })();
+    </script>
+
+    <script>
+        (function () {
+            var API = "https://api.github.com/repos/nira-community/awesome-low-level/contributors?per_page=100";
+            var CACHE_KEY = "nira-wiki-contributors-v2";
+            var CACHE_MS = 6 * 60 * 60 * 1000;
+            var BLACKLIST = ["SoBeRBot94", "JunaithSM"].map(function (n) { return n.toLowerCase(); });
+
+            var box = document.getElementById("contributors");
+            var listEl = document.getElementById("contributor-list");
+            var sentinel = document.getElementById("contributors-sentinel");
+            if (!box || !listEl) return;
+
+            function render(people) {
+                people = people.filter(function (c) {
+                    return BLACKLIST.indexOf(c.login.toLowerCase()) === -1;
+                });
+                if (!people.length) return;
+                people.sort(function (a, b) { return b.n - a.n; });
+
+                var frag = document.createDocumentFragment();
+                people.forEach(function (c) {
+                    var li = document.createElement("li");
+                    var a = document.createElement("a");
+                    a.className = "contributor";
+                    a.href = c.url;
+                    a.target = "_blank";
+                    a.rel = "noopener";
+                    a.title = c.login;
+                    a.setAttribute("aria-label", c.login);
+
+                    var img = document.createElement("img");
+                    img.src = c.avatar + (c.avatar.indexOf("?") === -1 ? "?" : "&") + "s=80";
+                    img.alt = "";
+                    img.width = 40;
+                    img.height = 40;
+                    img.loading = "lazy";
+                    img.decoding = "async";
+
+                    a.appendChild(img);
+                    li.appendChild(a);
+                    frag.appendChild(li);
+                });
+                listEl.appendChild(frag);
+                box.hidden = false;
+            }
+
+            function load() {
+                var cached = null;
+                try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) { }
+                if (cached && Date.now() - cached.t < CACHE_MS) return render(cached.d);
+
+                fetch(API, { headers: { Accept: "application/vnd.github+json" } })
+                    .then(function (r) {
+                        if (r.status === 204) return [];
+                        if (!r.ok) throw new Error(r.status);
+                        return r.json();
+                    })
+                    .then(function (list) {
+                        var people = list.filter(function (c) {
+                            return c.type !== "Bot" && c.login.slice(-5) !== "[bot]";
+                        }).map(function (c) {
+                            return { login: c.login, url: c.html_url, avatar: c.avatar_url, n: c.contributions };
+                        });
+                        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: people })); } catch (e) { }
+                        render(people);
+                    })
+                    .catch(function () {
+                        if (cached) render(cached.d);
+                    });
+            }
+
+            if (sentinel && "IntersectionObserver" in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) { io.disconnect(); load(); }
+                }, { rootMargin: "400px" });
+                io.observe(sentinel);
+            } else {
+                load();
+            }
         })();
     </script>
 
