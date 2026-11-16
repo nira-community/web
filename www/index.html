@@ -38,7 +38,7 @@
             </div>
 
             <section class="content-section">
-                <h2 class="content-heading">What is Nira?</h2>
+                <h2 class="content-heading">What is Nira</h2>
                 <p>
                     Nira is a <span class="bold">non-profit community for low-level system programming and Linux,
                         built by self-learners</span> for anyone who happens to be in the same boat.
@@ -50,11 +50,16 @@
                     dedicated to it. Nira is our attempt at adding one more, a place for people who care about
                     <em>how</em> things work under the hood and not just <em>that</em> they work.
                 </p>
+            </section>
+
+            <section class="content-section">
+                <h2 class="content-heading">What we talk about</h2>
                 <p>
                     We may be niche in focus, but certainly not in topics. On the language side, you'll find us talking
                     about the following.
                 </p>
                 <ul>
+                    <li>Assembly</li>
                     <li>C</li>
                     <li>C++</li>
                     <li>Rust</li>
@@ -84,24 +89,11 @@
                     <li>Linux ricing and customization</li>
                     <li>FOSS and open-source software</li>
                     <li>Self-hosting</li>
-                    <li>Linux-related workflows and experiments</li>
                 </ul>
                 <p>
                     Low-level programming is the core, but it touches nearly everything above, and we'd rather have you
                     follow those connections than stay locked inside a single box.
                 </p>
-                <p>
-                    There's no level you need to be at to join. Some of us are writing our very first programs, others
-                    are knee-deep in compilers, kernels or firmware, and most are somewhere in between, an expert in one
-                    topic and a complete beginner in the next. That's fine, and honestly, that's the point. Nira is a
-                    place to learn, experiment, share what we find, and help each other along the way.
-                </p>
-                <p>
-                    Before you join, please take a look at our <a href="policies.html">policies</a>. They explain how
-                    the community works and what we expect from its members, so we can all make Nira a better place
-                    together.
-                </p>
-
             </section>
 
             <section class="content-section">
@@ -126,6 +118,36 @@
                 </p>
             </section>
 
+            <section class="content-section">
+                <h2 class="content-heading">Who can join</h2>
+                <p>
+                    There's no level you need to be at to join. Some of us are writing our very first programs, others
+                    are knee-deep in compilers, kernels or firmware, and most are somewhere in between, an expert in one
+                    topic and a complete beginner in the next. That's fine, and honestly, that's the point. Nira is a
+                    place to learn, experiment, share what we find, and help each other along the way.
+                </p>
+            </section>
+
+            <section class="content-section">
+                <h2 class="content-heading">How to join</h2>
+                <div class="discord-widget" id="discord-widget" hidden>
+                    <div class="dw-head">
+                        <span class="dw-count"><span id="dw-count">0</span> members online</span>
+                        <a class="inline-link" href="https://discord.gg/YZRknMKn2K" target="_blank" rel="noopener">Join
+                            Discord</a>
+                    </div>
+                    <ul class="dw-list" id="dw-list"></ul>
+                </div>
+
+                <p>
+                    Nira lives on our <a class="inline-link" href="https://discord.gg/YZRknMKn2K" target="_blank"
+                        rel="noopener">Discord server</a>. Before you join, please take a look at our
+                    <a class="inline-link" href="policies.html">policies</a>. They explain how the community works and
+                    what we expect from its members, so we can all make Nira a better place together.
+                </p>
+
+            </section>
+
         </div>
     </main>
 
@@ -140,6 +162,88 @@
             <p class="copyright">&copy; Nira 2026</p>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var GUILD_ID = "1537009257898049556";
+            var URL = "https://discord.com/api/guilds/" + GUILD_ID + "/widget.json";
+            var CACHE_KEY = "nira-discord-widget";
+            var CACHE_MS = 5 * 60 * 1000;
+
+            // Discord's widget data has no "bot" flag, so bots are hidden by name.
+            // Add any other bot's display name here (case-insensitive).
+            var BOTS = [
+                "carl-bot", "chillbot", "wick", "statbot", "jockie music",
+                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit"
+            ];
+
+            var box = document.getElementById("discord-widget");
+            var countEl = document.getElementById("dw-count");
+            var listEl = document.getElementById("dw-list");
+            if (!box || !countEl || !listEl) return;
+
+            function render(data) {
+                var all = data.members || [];
+                var members = all.filter(function (m) {
+                    return BOTS.indexOf(m.username.toLowerCase()) === -1;
+                }).sort(function (a, b) {
+                    return a.username.toLowerCase().localeCompare(b.username.toLowerCase());
+                });
+                var hidden = all.length - members.length;
+                var online = typeof data.presence_count === "number" ? data.presence_count - hidden : members.length;
+                if (online < 1) return;
+
+                countEl.textContent = online.toLocaleString();
+                if (online === 1) countEl.parentNode.lastChild.textContent = " member online";
+
+                members.forEach(function (m) {
+                    var li = document.createElement("li");
+                    li.className = "dw-member";
+
+                    var av = document.createElement("span");
+                    av.className = "dw-avatar";
+                    var img = document.createElement("img");
+                    img.src = m.avatar_url;
+                    img.alt = "";
+                    img.width = 24;
+                    img.height = 24;
+                    img.loading = "lazy";
+                    av.appendChild(img);
+
+                    var dot = document.createElement("span");
+                    dot.className = "dw-dot dw-" + (m.status || "online");
+                    av.appendChild(dot);
+
+                    var name = document.createElement("span");
+                    name.className = "dw-name";
+                    name.textContent = m.username;
+
+                    li.appendChild(av);
+                    li.appendChild(name);
+                    listEl.appendChild(li);
+                });
+
+                box.hidden = false;
+            }
+
+            function load() {
+                try {
+                    var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+                    if (cached && Date.now() - cached.t < CACHE_MS) return render(cached.d);
+                } catch (e) { }
+
+                fetch(URL)
+                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                    .then(function (data) {
+                        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { }
+                        render(data);
+                    })
+                    .catch(function () { /* leave the widget hidden */ });
+            }
+
+            load();
+        })();
+    </script>
 
 </body>
 
