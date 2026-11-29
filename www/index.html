@@ -97,32 +97,6 @@
             </section>
 
             <section class="content-section">
-                <h2 class="content-heading">How Nira Works</h2>
-                <p>
-                    Nira runs on contributions. Contributors are the people who keep showing up, whether that means
-                    working on our projects, helping other members, joining discussions, or simply pushing things
-                    forward.
-                </p>
-                <p>
-                    <span class="bold">Right now, our wiki is the only thing open for contributions.</span> It's a
-                    curated collection of resources for learning low-level programming, and you can find it on the
-                    <a class="inline-link" href="wiki.html">Wiki</a> page. Want to contribute? Refer to the
-                    contribution guidelines in its
-                    <a class="inline-link"
-                        href="https://github.com/nira-community/awesome-low-level?tab=contributing-ov-file"
-                        target="_blank" rel="noopener">GitHub repository</a>. They tell you how it accepts contributions
-                    and what you
-                    should do before submitting one.
-                </p>
-
-                <div id="contributors-sentinel"></div>
-                <div class="contributors" id="contributors" hidden>
-                    <div class="contributors-head">Wiki Contributors</div>
-                    <ul class="contributor-list" id="contributor-list"></ul>
-                </div>
-            </section>
-
-            <section class="content-section">
                 <h2 class="content-heading">Who can join</h2>
                 <p>
                     There's no level you need to be at to join. Some of us are writing our very first programs, others
@@ -243,88 +217,6 @@
             }
 
             load();
-        })();
-    </script>
-
-    <script>
-        (function () {
-            var API = "https://api.github.com/repos/nira-community/awesome-low-level/contributors?per_page=100";
-            var CACHE_KEY = "nira-wiki-contributors-v2";
-            var CACHE_MS = 6 * 60 * 60 * 1000;
-            var BLACKLIST = ["SoBeRBot94", "JunaithSM"].map(function (n) { return n.toLowerCase(); });
-
-            var box = document.getElementById("contributors");
-            var listEl = document.getElementById("contributor-list");
-            var sentinel = document.getElementById("contributors-sentinel");
-            if (!box || !listEl) return;
-
-            function render(people) {
-                people = people.filter(function (c) {
-                    return BLACKLIST.indexOf(c.login.toLowerCase()) === -1;
-                });
-                if (!people.length) return;
-                people.sort(function (a, b) { return b.n - a.n; });
-
-                var frag = document.createDocumentFragment();
-                people.forEach(function (c) {
-                    var li = document.createElement("li");
-                    var a = document.createElement("a");
-                    a.className = "contributor";
-                    a.href = c.url;
-                    a.target = "_blank";
-                    a.rel = "noopener";
-                    a.title = c.login;
-                    a.setAttribute("aria-label", c.login);
-
-                    var img = document.createElement("img");
-                    img.src = c.avatar + (c.avatar.indexOf("?") === -1 ? "?" : "&") + "s=80";
-                    img.alt = "";
-                    img.width = 40;
-                    img.height = 40;
-                    img.loading = "lazy";
-                    img.decoding = "async";
-
-                    a.appendChild(img);
-                    li.appendChild(a);
-                    frag.appendChild(li);
-                });
-                listEl.appendChild(frag);
-                box.hidden = false;
-            }
-
-            function load() {
-                var cached = null;
-                try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) { }
-                if (cached && Date.now() - cached.t < CACHE_MS) return render(cached.d);
-
-                fetch(API, { headers: { Accept: "application/vnd.github+json" } })
-                    .then(function (r) {
-                        if (r.status === 204) return [];
-                        if (!r.ok) throw new Error(r.status);
-                        return r.json();
-                    })
-                    .then(function (list) {
-                        var people = list.filter(function (c) {
-                            return c.type !== "Bot" && c.login.slice(-5) !== "[bot]";
-                        }).map(function (c) {
-                            return { login: c.login, url: c.html_url, avatar: c.avatar_url, n: c.contributions };
-                        });
-                        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: people })); } catch (e) { }
-                        render(people);
-                    })
-                    .catch(function () {
-                        if (cached) render(cached.d);
-                    });
-            }
-
-            if (sentinel && "IntersectionObserver" in window) {
-                var io = new IntersectionObserver(function (entries) {
-                    if (entries[0].isIntersecting) { io.disconnect(); load(); }
-                }, { rootMargin: "400px" });
-                io.observe(sentinel);
-            } else {
-                load();
-            }
         })();
     </script>
 
