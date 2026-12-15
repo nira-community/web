@@ -694,9 +694,9 @@ body {
 .library-filter {
     display: flex;
     align-items: center;
-    gap: 24px;
-    width: fit-content;
-    max-width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+    width: calc((100% - 32px) / 3); /* same width as one card */
     margin-top: 20px;
     padding: 10px 16px;
     border: 1px solid var(--line);
@@ -708,8 +708,28 @@ body {
     margin-top: 16px;
 }
 
+.library-filter span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .library-filter .author-btn {
+    flex: none;
     color: var(--ink);
+}
+
+@media (max-width: 900px) {
+    .library-filter {
+        width: calc((100% - 16px) / 2); /* matches 2-column cards */
+    }
+}
+
+@media (max-width: 560px) {
+    .library-filter {
+        width: 100%;
+    }
 }
 
 /* responsive */
