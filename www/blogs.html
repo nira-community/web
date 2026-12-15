@@ -1,78 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Blogs</title>
+        <meta name="description" content="About our blogs" />
+        <link rel="icon" href="assets/fav.jpg" />
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blogs</title>
-    <meta name="description" content="About our blogs" />
-    <link rel="icon" href="assets/fav.jpg">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css" />
+    </head>
 
-    <link rel="stylesheet" href="style.css" />
-</head>
+    <body>
+        <header class="site-header">
+            <div class="header-inner">
+                <nav class="header-nav">
+                    <a class="header-link" href="index.html">Home</a>
+                    <a class="header-link" href="policies.html">Policies</a>
+                    <a class="header-link" href="http://niralowlevel.wiki/"
+                        >Wiki</a
+                    >
+                    <a class="header-link" href="#">Blogs</a>
+                </nav>
+            </div>
+        </header>
 
-<body>
+        <main class="page">
+            <div class="page-inner">
+                <h1 class="page-title">Blogs</h1>
 
-    <header class="site-header">
-        <div class="header-inner">
-            <nav class="header-nav">
-                <a class="header-link" href="index.html">Home</a>
-                <a class="header-link" href="policies.html">Policies</a>
-                <a class="header-link" href="http://niralowlevel.wiki/">Wiki</a>
-                <a class="header-link" href="projects.html">Projects</a>
-                <a class="header-link" href="#">Blogs</a>
-            </nav>
-        </div>
-    </header>
+                <section class="content-section">
+                    <h2 class="content-heading">Community Blogs</h2>
+                    <p>
+                        Here is a list of blogs written by our community
+                        members.
+                    </p>
 
-    <main class="page">
-        <div class="page-inner">
-            <h1 class="page-title">Blogs</h1>
+                    <div class="blog-list">
+                        <a
+                            class="blog-card"
+                            href="https://sanjay7178.github.io/blog/posts/remote-desktop-linux-x11-wayland/"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <h3 class="blog-card-title">
+                                Remote Desktop on Linux: Why the Compositor Now
+                                Matters
+                            </h3>
+                            <p class="blog-card-meta">
+                                sanjay7178 &middot;
+                                <time datetime="2026-01-01"> Sep 29 2026</time>
+                            </p>
+                        </a>
+                        <a
+                            class="blog-card"
+                            href="https://winware31.blogspot.com/2026/10/inside-windows-io-manager-deep-dive.html"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <h3 class="blog-card-title">
+                                Inside the Windows I/O Manager: Deep dive into
+                                how read I/O requests are initialized
+                            </h3>
+                            <p class="blog-card-meta">
+                                winware &middot;
+                                <time datetime="2026-01-01">Oct 11 2026</time>
+                            </p>
+                        </a>
 
-            <section class="content-section">
-                <h2 class="content-heading">Community Blogs</h2>
-                <p>
-                    Here is a list of blogs written by our community members.
-                </p>
+                        <!-- Copy the block above for each new blog -->
+                    </div>
+                </section>
+            </div>
+        </main>
 
-                <div class="blog-list">
-                    <a class="blog-card"
-                        href="https://sanjay7178.github.io/blog/posts/remote-desktop-linux-x11-wayland/" target="_blank"
-                        rel="noopener">
-                        <h3 class="blog-card-title">Remote Desktop on Linux: Why the Compositor Now Matters</h3>
-                        <p class="blog-card-meta">sanjay7178 &middot; <time datetime="2026-01-01"> Sep 29 2026</time>
-                        </p>
-                    </a>
-                    <a class="blog-card"
-                        href="https://winware31.blogspot.com/2026/10/inside-windows-io-manager-deep-dive.html"
-                        target="_blank" rel="noopener">
-                        <h3 class="blog-card-title">Inside the Windows I/O Manager: Deep dive into how read I/O
-                            requests are initialized</h3>
-                        <p class="blog-card-meta">winware &middot; <time datetime="2026-01-01">Oct 11 2026</time></p>
-                    </a>
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-links">
+                    <a
+                        href="https://discord.gg/YZRknMKn2K"
+                        target="_blank"
+                        rel="noopener"
+                        >Discord</a
+                    >
+                    <a
+                        href="https://github.com/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://www.linkedin.com/company/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >Linkedin</a
+                    >
+                </nav>
 
-                    <!-- Copy the block above for each new blog -->
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <nav class="footer-links">
-                <a href="https://discord.gg/YZRknMKn2K" target="_blank" rel="noopener">Discord</a>
-                <a href="https://github.com/nira-community" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://www.linkedin.com/company/nira-community" target="_blank" rel="noopener">Linkedin</a>
-            </nav>
-
-            <p class="copyright">&copy; Nira 2026</p>
-        </div>
-    </footer>
-
-</body>
-
+                <p class="copyright">&copy; Nira 2026</p>
+            </div>
+        </footer>
+    </body>
 </html>

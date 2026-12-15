@@ -488,6 +488,55 @@ body {
     color: var(--muted);
 }
 
+/* featured projects (homepage) */
+.featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.featured-card {
+    border: 1px solid var(--line);
+}
+
+.featured-media {
+    display: block;
+    border-bottom: 1px solid var(--line);
+}
+
+.featured-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+
+.featured-body {
+    padding: 16px 20px 18px;
+}
+
+.content-section .featured-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.content-section .featured-author {
+    margin: 2px 0 10px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: var(--fs-xs);
+}
+
 /* responsive */
 @media (max-width: 640px) {
     :root {

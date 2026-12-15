@@ -1,225 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nira</title>
+        <meta
+            name="description"
+            content="A non-profit community for self-learners and anyone exploring low-level system programming and Linux."
+        />
+        <link rel="icon" href="assets/fav.jpg" />
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nira</title>
-    <meta name="description"
-        content="A non-profit community for self-learners and anyone exploring low-level system programming and Linux." />
-    <link rel="icon" href="assets/fav.jpg">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css" />
+    </head>
 
-    <link rel="stylesheet" href="style.css" />
-</head>
-
-<body>
-
-    <header class="site-header">
-        <div class="header-inner">
-            <nav class="header-nav">
-                <a class="header-link" href="#">Home</a>
-                <a class="header-link" href="policies.html">Policies</a>
-                <a class="header-link" href="http://niralowlevel.wiki/">Wiki</a>
-                <a class="header-link" href="projects.html">Projects</a>
-                <a class="header-link" href="blogs.html">Blogs</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="page">
-        <div class="page-inner">
-            <div class="page-media--main">
-                <img src="assets/banner.png" alt="banner">
-                <!-- <video src="assets/brand.mp4" autoplay muted playsinline loop></video> -->
+    <body>
+        <header class="site-header">
+            <div class="header-inner">
+                <nav class="header-nav">
+                    <a class="header-link" href="#">Home</a>
+                    <a class="header-link" href="policies.html">Policies</a>
+                    <a class="header-link" href="http://niralowlevel.wiki/"
+                        >Wiki</a
+                    >
+                    <a class="header-link" href="blogs.html">Blogs</a>
+                </nav>
             </div>
+        </header>
 
-            <section class="content-section">
-                <h2 class="content-heading">What is Nira</h2>
-                <p>
-                    Nira is a <span class="bold">non-profit community for low-level system programming and Linux,
-                        built by self-learners</span> for anyone who happens to be in the same boat.
-                </p>
-                <p>
-                    Low-level system programming is the kind of programming that happens close to the hardware. Think
-                    operating systems, compilers, embedded devices, and code that talks to memory and the processor
-                    directly. It's difficult, it's unforgiving, and (sadly) there are only a handful of communities
-                    dedicated to it. Nira is our attempt at adding one more, a place for people who care about
-                    <em>how</em> things work under the hood and not just <em>that</em> they work.
-                </p>
-            </section>
-
-            <section class="content-section">
-                <h2 class="content-heading">What we talk about</h2>
-                <p>
-                    We may be niche in focus, but certainly not in topics. On the language side, you'll find us talking
-                    about the following.
-                </p>
-                <ul>
-                    <li>Assembly</li>
-                    <li>C</li>
-                    <li>C++</li>
-                    <li>Rust</li>
-                    <li>Zig</li>
-                    <li>Odin</li>
-                </ul>
-                <p>
-                    Beyond languages, we also dig into electronics, computer systems, the philosophy of computing, data
-                    structures and algorithms, performance optimization, simulations, physics, maths, and a whole lot of
-                    other deeply technical things. To be a bit more specific, these are some of the areas we cover.
-                </p>
-                <ul>
-                    <li>Embedded systems</li>
-                    <li>Compilers</li>
-                    <li>Operating systems</li>
-                    <li>Graphics programming</li>
-                    <li>Network systems</li>
-                    <li>Cybersecurity</li>
-                </ul>
-                <p>
-                    Then there's Linux, which is the other half of Nira, along with pretty much everything that orbits
-                    it.
-                </p>
-                <ul>
-                    <li>Linux distros</li>
-                    <li>Desktop environments and window managers</li>
-                    <li>Linux ricing and customization</li>
-                    <li>FOSS and open-source software</li>
-                    <li>Self-hosting</li>
-                </ul>
-                <p>
-                    Low-level programming is the core, but it touches nearly everything above, and we'd rather have you
-                    follow those connections than stay locked inside a single box.
-                </p>
-            </section>
-
-            <section class="content-section">
-                <h2 class="content-heading">Who can join</h2>
-                <p>
-                    There's no level you need to be at to join. Some of us are writing our very first programs, others
-                    are knee-deep in compilers, kernels or firmware, and most are somewhere in between, an expert in one
-                    topic and a complete beginner in the next. That's fine, and honestly, that's the point. Nira is a
-                    place to learn, experiment, share what we find, and help each other along the way.
-                </p>
-            </section>
-
-            <section class="content-section">
-                <h2 class="content-heading">How to join</h2>
-                <div class="discord-widget" id="discord-widget" hidden>
-                    <div class="dw-head">
-                        <span class="dw-count"><span id="dw-count">0</span> members online</span>
-                        <a class="inline-link" href="https://discord.gg/tJXJH6EPUA" target="_blank" rel="noopener">Join
-                            Discord</a>
-                    </div>
-                    <ul class="dw-list" id="dw-list"></ul>
+        <main class="page">
+            <div class="page-inner">
+                <div class="page-media--main">
+                    <img src="assets/banner.png" alt="banner" />
+                    <!-- <video src="assets/brand.mp4" autoplay muted playsinline loop></video> -->
                 </div>
 
-                <p>
-                    Nira lives on our Discord server. Before you join, please take a look at our
-                    <a class="inline-link" href="policies.html">policies</a>. They explain how the community works and
-                    what we expect from its members, so we can all make Nira a better place together.
-                </p>
+                <section class="content-section">
+                    <h2 class="content-heading">What is Nira</h2>
+                    <p>
+                        Nira is a
+                        <span class="bold"
+                            >non-profit community for low-level system
+                            programming and Linux, built by self-learners</span
+                        >
+                        for anyone who happens to be in the same boat.
+                    </p>
+                    <p>
+                        Low-level system programming is the kind of programming
+                        that happens close to the hardware. Think operating
+                        systems, compilers, embedded devices, and code that
+                        talks to memory and the processor directly. It's
+                        difficult, it's unforgiving, and (sadly) there are only
+                        a handful of communities dedicated to it. Nira is our
+                        attempt at adding one more, a place for people who care
+                        about
+                        <em>how</em> things work under the hood and not just
+                        <em>that</em> they work.
+                    </p>
+                </section>
 
-            </section>
+                <section class="content-section">
+                    <h2 class="content-heading">What we talk about</h2>
+                    <p>
+                        We may be niche in focus, but certainly not in topics.
+                        On the language side, you'll find us talking about the
+                        following.
+                    </p>
+                    <ul>
+                        <li>Assembly</li>
+                        <li>C</li>
+                        <li>C++</li>
+                        <li>Rust</li>
+                        <li>Zig</li>
+                        <li>Odin</li>
+                    </ul>
+                    <p>
+                        Beyond languages, we also dig into electronics, computer
+                        systems, the philosophy of computing, data structures
+                        and algorithms, performance optimization, simulations,
+                        physics, maths, and a whole lot of other deeply
+                        technical things. To be a bit more specific, these are
+                        some of the areas we cover.
+                    </p>
+                    <ul>
+                        <li>Embedded systems</li>
+                        <li>Compilers</li>
+                        <li>Operating systems</li>
+                        <li>Graphics programming</li>
+                        <li>Network systems</li>
+                        <li>Cybersecurity</li>
+                    </ul>
+                    <p>
+                        Then there's Linux, which is the other half of Nira,
+                        along with pretty much everything that orbits it.
+                    </p>
+                    <ul>
+                        <li>Linux distros</li>
+                        <li>Desktop environments and window managers</li>
+                        <li>Linux ricing and customization</li>
+                        <li>FOSS and open-source software</li>
+                        <li>Self-hosting</li>
+                    </ul>
+                    <p>
+                        Low-level programming is the core, but it touches nearly
+                        everything above, and we'd rather have you follow those
+                        connections than stay locked inside a single box.
+                    </p>
+                </section>
 
-        </div>
-    </main>
+                <section class="content-section">
+                    <h2 class="content-heading">Who can join</h2>
+                    <p>
+                        There's no level you need to be at to join. Some of us
+                        are writing our very first programs, others are
+                        knee-deep in compilers, kernels or firmware, and most
+                        are somewhere in between, an expert in one topic and a
+                        complete beginner in the next. That's fine, and
+                        honestly, that's the point. Nira is a place to learn,
+                        experiment, share what we find, and help each other
+                        along the way.
+                    </p>
+                </section>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <nav class="footer-links">
-                <a href="https://discord.gg/tJXJH6EPUA" target="_blank" rel="noopener">Discord</a>
-                <a href="https://github.com/nira-community" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://www.linkedin.com/company/nira-community" target="_blank" rel="noopener">Linkedin</a>
-            </nav>
+                <section class="content-section" id="featured" hidden>
+                    <h2 class="content-heading">What our members build</h2>
+                    <p>
+                        That learning turns into real projects. Here are a few
+                        from our members, and you can see more on our
+                        <a
+                            class="inline-link"
+                            href="https://discord.gg/tJXJH6EPUA"
+                            target="_blank"
+                            rel="noopener"
+                            >Discord</a
+                        >.
+                    </p>
+                    <div class="featured-list" id="featured-list"></div>
+                </section>
 
-            <p class="copyright">&copy; Nira 2026</p>
-        </div>
-    </footer>
+                <section class="content-section">
+                    <h2 class="content-heading">How to join</h2>
+                    <div class="discord-widget" id="discord-widget" hidden>
+                        <div class="dw-head">
+                            <span class="dw-count"
+                                ><span id="dw-count">0</span> members
+                                online</span
+                            >
+                            <a
+                                class="inline-link"
+                                href="https://discord.gg/tJXJH6EPUA"
+                                target="_blank"
+                                rel="noopener"
+                                >Join Discord</a
+                            >
+                        </div>
+                        <ul class="dw-list" id="dw-list"></ul>
+                    </div>
 
-    <script>
-        (function () {
-            var GUILD_ID = "1537009257898049556";
-            var URL = "https://discord.com/api/guilds/" + GUILD_ID + "/widget.json";
-            var CACHE_KEY = "nira-discord-widget";
-            var CACHE_MS = 5 * 60 * 1000;
-            var BOTS = [
-                "carl-bot", "chillbot", "wick", "statbot", "jockie music",
-                "make it a quote", "yagpdb.xyz", "disboard", "arcane", "texit", "compiler",
-                "color-chan"
-            ];
+                    <p>
+                        Nira lives on our Discord server. Before you join,
+                        please take a look at our
+                        <a class="inline-link" href="policies.html">policies</a
+                        >. They explain how the community works and what we
+                        expect from its members, so we can all make Nira a
+                        better place together.
+                    </p>
+                </section>
+            </div>
+        </main>
 
-            var box = document.getElementById("discord-widget");
-            var countEl = document.getElementById("dw-count");
-            var listEl = document.getElementById("dw-list");
-            if (!box || !countEl || !listEl) return;
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-links">
+                    <a
+                        href="https://discord.gg/tJXJH6EPUA"
+                        target="_blank"
+                        rel="noopener"
+                        >Discord</a
+                    >
+                    <a
+                        href="https://github.com/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://www.linkedin.com/company/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >Linkedin</a
+                    >
+                </nav>
 
-            function render(data) {
-                var all = data.members || [];
-                var members = all.filter(function (m) {
-                    return BOTS.indexOf(m.username.toLowerCase()) === -1;
-                }).sort(function (a, b) {
-                    return a.username.toLowerCase().localeCompare(b.username.toLowerCase());
-                });
-                var hidden = all.length - members.length;
-                var online = typeof data.presence_count === "number" ? data.presence_count - hidden : members.length;
-                if (online < 1) return;
+                <p class="copyright">&copy; Nira 2026</p>
+            </div>
+        </footer>
 
-                countEl.textContent = online.toLocaleString();
-                if (online === 1) countEl.parentNode.lastChild.textContent = " member online";
+        <script src="scripts/featured.js"></script>
 
-                members.forEach(function (m) {
-                    var li = document.createElement("li");
-                    li.className = "dw-member";
+        <script>
+            (function () {
+                var GUILD_ID = "1537009257898049556";
+                var URL =
+                    "https://discord.com/api/guilds/" +
+                    GUILD_ID +
+                    "/widget.json";
+                var CACHE_KEY = "nira-discord-widget";
+                var CACHE_MS = 5 * 60 * 1000;
+                var BOTS = [
+                    "carl-bot",
+                    "chillbot",
+                    "wick",
+                    "statbot",
+                    "jockie music",
+                    "make it a quote",
+                    "yagpdb.xyz",
+                    "disboard",
+                    "arcane",
+                    "texit",
+                    "compiler",
+                    "color-chan",
+                ];
 
-                    var av = document.createElement("span");
-                    av.className = "dw-avatar";
-                    var img = document.createElement("img");
-                    img.src = m.avatar_url;
-                    img.alt = "";
-                    img.width = 24;
-                    img.height = 24;
-                    img.loading = "lazy";
-                    av.appendChild(img);
+                var box = document.getElementById("discord-widget");
+                var countEl = document.getElementById("dw-count");
+                var listEl = document.getElementById("dw-list");
+                if (!box || !countEl || !listEl) return;
 
-                    var dot = document.createElement("span");
-                    dot.className = "dw-dot dw-" + (m.status || "online");
-                    av.appendChild(dot);
+                function render(data) {
+                    var all = data.members || [];
+                    var members = all
+                        .filter(function (m) {
+                            return (
+                                BOTS.indexOf(m.username.toLowerCase()) === -1
+                            );
+                        })
+                        .sort(function (a, b) {
+                            return a.username
+                                .toLowerCase()
+                                .localeCompare(b.username.toLowerCase());
+                        });
+                    var hidden = all.length - members.length;
+                    var online =
+                        typeof data.presence_count === "number"
+                            ? data.presence_count - hidden
+                            : members.length;
+                    if (online < 1) return;
 
-                    var name = document.createElement("span");
-                    name.className = "dw-name";
-                    name.textContent = m.username;
+                    countEl.textContent = online.toLocaleString();
+                    if (online === 1)
+                        countEl.parentNode.lastChild.textContent =
+                            " member online";
 
-                    li.appendChild(av);
-                    li.appendChild(name);
-                    listEl.appendChild(li);
-                });
+                    members.forEach(function (m) {
+                        var li = document.createElement("li");
+                        li.className = "dw-member";
 
-                box.hidden = false;
-            }
+                        var av = document.createElement("span");
+                        av.className = "dw-avatar";
+                        var img = document.createElement("img");
+                        img.src = m.avatar_url;
+                        img.alt = "";
+                        img.width = 24;
+                        img.height = 24;
+                        img.loading = "lazy";
+                        av.appendChild(img);
 
-            function load() {
-                try {
-                    var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY));
-                    if (cached && Date.now() - cached.t < CACHE_MS) return render(cached.d);
-                } catch (e) { }
+                        var dot = document.createElement("span");
+                        dot.className = "dw-dot dw-" + (m.status || "online");
+                        av.appendChild(dot);
 
-                fetch(URL)
-                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-                    .then(function (data) {
-                        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: data })); } catch (e) { }
-                        render(data);
-                    })
-                    .catch(function () { /* leave the widget hidden */ });
-            }
+                        var name = document.createElement("span");
+                        name.className = "dw-name";
+                        name.textContent = m.username;
 
-            load();
-        })();
-    </script>
+                        li.appendChild(av);
+                        li.appendChild(name);
+                        listEl.appendChild(li);
+                    });
 
-</body>
+                    box.hidden = false;
+                }
 
+                function load() {
+                    try {
+                        var cached = JSON.parse(
+                            sessionStorage.getItem(CACHE_KEY),
+                        );
+                        if (cached && Date.now() - cached.t < CACHE_MS)
+                            return render(cached.d);
+                    } catch (e) {}
+
+                    fetch(URL)
+                        .then(function (r) {
+                            if (!r.ok) throw new Error(r.status);
+                            return r.json();
+                        })
+                        .then(function (data) {
+                            try {
+                                sessionStorage.setItem(
+                                    CACHE_KEY,
+                                    JSON.stringify({ t: Date.now(), d: data }),
+                                );
+                            } catch (e) {}
+                            render(data);
+                        })
+                        .catch(function () {
+                            /* leave the widget hidden */
+                        });
+                }
+
+                load();
+            })();
+        </script>
+    </body>
 </html>
