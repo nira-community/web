@@ -30,21 +30,13 @@
       image:
         "https://github.com/user-attachments/assets/ae4fe9e2-172f-4652-941f-b0ee2c9f260b",
     },
-    {
-      url: "https://github.com/nira-community/cpu-raytracer",
-      title: "CPU Ray Tracer",
-      author: "Nira community",
-      description:
-        "A community project to build CPU-based ray tracers following Peter Shirley’s Ray Tracing in One Weekend books, with everyone creating their own implementation.",
-    },
-    "https://github.com/mejiajuand/traceraoute",
+    "https://github.com/mejiajuand/traceroute",
     "https://github.com/swapneel-kumar/Prototype-boyers-moore-do-not-use-/tree/main",
     "https://github.com/Parven05/Daisy",
     "https://github.com/mejiajuand/ping",
     "https://github.com/juanperias/jzspv",
     "https://github.com/himdid/paetaware-jar",
     "https://github.com/Azzajazz/mycraftinginterpreters",
-    "https://github.com/akshitvigg/asvid",
     // paste more GitHub links here
   ];
 
