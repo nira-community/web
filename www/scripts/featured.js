@@ -12,13 +12,13 @@
         socials: [],
       },
       {
-        title: "C DSA Interactive Suite",
+        title: "MyShell",
         description:
-          "A data structures and algorithms library built from scratch in C, with interactive terminal demos for learning how each one works.",
-        author: "darshan2456",
-        github: "https://github.com/darshan2456/C_DSA_interactive_suite",
-        image:
-          "https://github.com/user-attachments/assets/ae4fe9e2-172f-4652-941f-b0ee2c9f260b",
+          "An interactive Linux shell written in x86-64 assembly with NASM, with line editing, command history and expansion of history and environment variables.",
+        author: "Guillotine189",
+        github:
+          "https://github.com/Guillotine189/assembly/tree/main/bin/myshell",
+        image: "https://opengraph.githubassets.com/1/Guillotine189/assembly",
         socials: [],
       },
     ],
@@ -29,6 +29,16 @@
           "A Rust implementation of Sv39, one of the RISC-V paging systems, with 39-bit virtual addresses.",
         author: "Juanperias",
         github: "https://github.com/Juanperias/sv39-rs",
+        socials: [],
+      },
+      {
+        title: "C DSA Interactive Suite",
+        description:
+          "A data structures and algorithms library built from scratch in C, with interactive terminal demos for learning how each one works.",
+        author: "darshan2456",
+        github: "https://github.com/darshan2456/C_DSA_interactive_suite",
+        image:
+          "https://github.com/user-attachments/assets/ae4fe9e2-172f-4652-941f-b0ee2c9f260b",
         socials: [],
       },
     ],
