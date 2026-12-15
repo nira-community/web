@@ -674,52 +674,6 @@ body {
     margin-top: auto;
 }
 
-/* back to top */
-.back-to-top {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--bg);
-    font-family: var(--font-sans);
-    font-size: 1.2rem;
-    line-height: 1;
-    color: var(--ink);
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(8px);
-    transition:
-        opacity 0.2s ease,
-        transform 0.2s ease,
-        visibility 0.2s ease,
-        color 0.15s ease,
-        background-color 0.15s ease,
-        border-color 0.15s ease;
-}
-
-.back-to-top.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.back-to-top:hover,
-.back-to-top:focus-visible {
-    color: #0f1214;
-    background-color: #ffffff;
-    border-color: #ffffff;
-    outline: none;
-}
-
 @media (max-width: 900px) {
     .library-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -852,13 +806,6 @@ body {
     .embed-frame iframe {
         height: 480px;
     }
-
-    .back-to-top {
-        right: 16px;
-        bottom: 16px;
-        width: 40px;
-        height: 40px;
-    }
 }
 
 @media (max-width: 420px) {
@@ -880,5 +827,143 @@ body {
 
     .page-media--main img {
         max-width: 350px;
+    }
+}
+
+/* topic architecture diagram (homepage) */
+.arch {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.arch-layer {
+    position: relative;
+    padding: 10px 10px 8px;
+    border: 2px solid #ffffff;
+    background: var(--bg);
+}
+
+/* small connector tab between layers */
+.arch-layer:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    width: 40px;
+    height: 10px;
+    transform: translateX(-50%);
+    background: #ffffff;
+}
+
+.content-section .arch-desc {
+    margin: 0 0 8px;
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.content-section .arch-items {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.content-section .arch-items--fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.arch-items li {
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--ink);
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.arch-items li:hover {
+    color: #0f1214;
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+
+.content-section .arch-label {
+    margin: 8px 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: right;
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .content-section .arch-items,
+    .content-section .arch-items--fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* back to top */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--ink);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease,
+        color 0.15s ease,
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+    color: #0f1214;
+    background-color: #ffffff;
+    border-color: #ffffff;
+    outline: none;
+}
+
+@media (max-width: 640px) {
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
     }
 }
