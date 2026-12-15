@@ -694,7 +694,9 @@ body {
 .library-filter {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
+    width: fit-content;
+    max-width: 100%;
     margin-top: 20px;
     padding: 10px 16px;
     border: 1px solid var(--line);
@@ -707,7 +709,6 @@ body {
 }
 
 .library-filter .author-btn {
-    margin-left: auto;
     color: var(--ink);
 }
 
