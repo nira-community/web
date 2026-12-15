@@ -682,8 +682,20 @@ body {
 
 @media (max-width: 560px) {
     .library-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/* long repo names must wrap instead of pushing the card off screen */
+.featured-card,
+.featured-body {
+    min-width: 0;
+}
+
+.featured-title,
+.featured-author,
+.featured-desc {
+    overflow-wrap: anywhere;
 }
 
 .featured-card[hidden] {
@@ -721,6 +733,10 @@ body {
     color: var(--ink);
 }
 
+.library-filter[hidden] {
+    display: none;
+}
+
 .library-filter + .library-grid {
     margin-top: 16px;
 }
@@ -739,7 +755,7 @@ body {
 
 @media (max-width: 900px) {
     .library-filter {
-        width: calc((100% - 16px) / 2); /* matches 2-column cards */
+        width: 100%;
     }
 }
 
