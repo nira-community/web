@@ -502,9 +502,22 @@ body {
 /* featured projects (homepage) */
 .featured-list {
     display: flex;
-    flex-direction: column;
     gap: 16px;
     margin-top: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    width: 100%;
+}
+
+.featured-list::-webkit-scrollbar {
+    display: none;
+}
+
+.featured-list .featured-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
 }
 
 .featured-card {
@@ -632,18 +645,21 @@ body {
     margin-top: 20px;
 }
 
-.library-grid .featured-card {
+.library-grid .featured-card,
+.featured-list .featured-card {
     display: flex;
     flex-direction: column;
 }
 
-.library-grid .featured-body {
+.library-grid .featured-body,
+.featured-list .featured-body {
     display: flex;
     flex: 1;
     flex-direction: column;
 }
 
-.library-grid .featured-desc {
+.library-grid .featured-desc,
+.featured-list .featured-desc {
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
@@ -653,7 +669,8 @@ body {
     line-height: 1.7;
 }
 
-.library-grid .featured-links {
+.library-grid .featured-links,
+.featured-list .featured-links {
     margin-top: auto;
 }
 
@@ -696,7 +713,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    width: calc((100% - 32px) / 3); /* same width as one card */
+    width: 100%;
     margin-top: 20px;
     padding: 10px 16px;
     border: 1px solid var(--line);
