@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Partners</title>
+        <meta name="description" content="Communities Nira collaborates with" />
+        <link rel="icon" href="assets/fav.jpg" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <header class="site-header">
+            <div class="header-inner">
+                <nav class="header-nav">
+                    <a class="header-link" href="index.html">Home</a>
+                    <a class="header-link" href="policies.html">Policies</a>
+                    <a class="header-link" href="http://niralowlevel.wiki/"
+                        >Wiki</a
+                    >
+                    <a class="header-link" href="blogs.html">Blogs</a>
+                    <a class="header-link" href="#">Partners</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="page">
+            <div class="page-inner">
+                <h1 class="page-title">Partners</h1>
+
+                <section class="content-section">
+                    <h2 class="content-heading">Communities we work with</h2>
+                    <p>
+                        Developer communities we like and collaborate with. Feel
+                        free to visit, meet new people, share what you know and
+                        learn from each other.
+                    </p>
+
+                    <div class="partner-list">
+                        <article class="partner-card" data-invite="ASF5pGwhcb">
+                            <div class="partner-head">
+                                <img
+                                    class="partner-icon"
+                                    src="https://github.com/dkdwn.png?size=112"
+                                    alt=""
+                                    width="56"
+                                    height="56"
+                                />
+                                <div>
+                                    <h3 class="partner-title">dkdwn</h3>
+                                    <p class="partner-meta">Discord server</p>
+                                </div>
+                            </div>
+
+                            <p>
+                                Focused on web and full-stack development, plus
+                                systems programming.
+                            </p>
+
+                            <a
+                                class="partner-join"
+                                href="https://discord.gg/ASF5pGwhcb"
+                                target="_blank"
+                                rel="noopener"
+                                >Join Discord</a
+                            >
+
+                            <div class="partner-links">
+                                <a
+                                    class="inline-link"
+                                    href="https://github.com/dkdwn"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >GitHub organization</a
+                                >
+                                <a
+                                    class="inline-link"
+                                    href="https://dkdwn.dankdown.fr"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >Website</a
+                                >
+                            </div>
+                        </article>
+
+                        <!-- Copy the block above for each new partner -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-links">
+                    <a
+                        href="https://discord.gg/tJXJH6EPUA"
+                        target="_blank"
+                        rel="noopener"
+                        >Discord</a
+                    >
+                    <a
+                        href="https://github.com/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://www.linkedin.com/company/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >Linkedin</a
+                    >
+                </nav>
+
+                <p class="copyright">&copy; Nira 2026</p>
+            </div>
+        </footer>
+        <script>
+            document.querySelectorAll("[data-invite]").forEach(function (card) {
+                fetch(
+                    "https://discord.com/api/v10/invites/" +
+                        card.dataset.invite +
+                        "?with_counts=true",
+                )
+                    .then(function (r) {
+                        if (!r.ok) throw new Error(r.status);
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        var guild = data.guild;
+                        if (!guild) return;
+                        card.querySelector(".partner-title").textContent =
+                            guild.name;
+                        if (guild.icon) {
+                            card.querySelector(".partner-icon").src =
+                                "https://cdn.discordapp.com/icons/" +
+                                guild.id +
+                                "/" +
+                                guild.icon +
+                                ".png?size=128";
+                        }
+                        card.querySelector(".partner-meta").textContent =
+                            data.approximate_presence_count +
+                            " online \u00b7 " +
+                            data.approximate_member_count +
+                            " members";
+                    })
+                    .catch(function () {});
+            });
+        </script>
+    </body>
+</html>
