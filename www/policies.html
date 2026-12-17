@@ -42,153 +42,242 @@
 
                 <section class="content-section">
                     <h2 class="content-heading">1. No Vibe Coding</h2>
+
+                    <blockquote>
+                        "A computer can never be held accountable. Therefore a
+                        computer must never make a management decision."
+                        <br />
+                        <strong
+                            >IBM Training Manual, 1979 (commonly
+                            attributed)</strong
+                        >
+                    </blockquote>
+
                     <p>
                         <a
-                            class="inline-link"
                             href="https://en.wikipedia.org/wiki/Vibe_coding"
+                            class="inline-link"
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             >Vibe coding</a
                         >
-                        is when you describe what you want to an AI, let it
-                        write the code, and then judge the result by whether it
-                        works. You don't write most of it, and you don't really
-                        have to understand it either.
+                        is a way of developing software where you primarily
+                        describe what you want to an AI and let it handle the
+                        implementation. You focus on the outcome rather than
+                        writing and understanding the code yourself. This can
+                        involve repeatedly prompting AI tools or using coding
+                        agents to plan, implement, test, debug, and modify an
+                        entire project.
                     </p>
+
                     <p>
                         We're against it, and the reason is rather simple. It
-                        skips the part where you actually learn. Nira is about
-                        understanding low-level systems, and that understanding
-                        comes from reading, experimenting, getting things wrong,
-                        debugging, and eventually figuring out
-                        <em>why</em> something works. Vibe coding jumps straight
-                        to the output. Getting something to run is the smallest
-                        part of programming, and we're not willing to give up
-                        the rest just because a tool can now answer instantly.
+                        takes away much of the actual learning process. Nira is
+                        about understanding low-level systems, and that
+                        understanding comes from reading, experimenting, getting
+                        things wrong, debugging, and eventually figuring out why
+                        something works. If an AI handles all those difficult
+                        parts for you, you're skipping the very process that
+                        helps you develop as a programmer.
+                    </p>
+
+                    <p>
+                        We also understand that AI-assisted development has
+                        changed considerably. Modern coding agents can do much
+                        more than generate small code snippets. They can explore
+                        entire codebases, plan implementations, make
+                        architectural decisions, work across multiple files, run
+                        tests, debug errors, and build reasonably complex
+                        software. They can even produce well-structured projects
+                        with proper separation of concerns and maintainable
+                        code. There's no point pretending these tools are
+                        incapable of doing serious engineering work. They
+                        clearly can.
+                    </p>
+
+                    <p>
+                        However, producing good software and understanding how
+                        that software works are two different things. An agent
+                        might build a well-organised codebase, but do you
+                        understand why that architecture was chosen? Do you
+                        understand the dependencies, abstractions, memory
+                        management, data flow, and design decisions involved?
+                        Can you identify when something is unnecessarily
+                        complicated or when an implementation is fundamentally
+                        wrong? Can you maintain and extend the project without
+                        relying entirely on the same agent? These are important
+                        questions, especially when you're learning.
+                    </p>
+
+                    <p>
+                        There's also a bigger problem with blindly trusting
+                        generated output. Just because something works doesn't
+                        mean it's correct, reliable, or even safe. Passing tests
+                        doesn't guarantee that every edge case has been handled.
+                        A project can have a clean architecture and still
+                        contain security vulnerabilities, memory safety issues,
+                        poor design decisions, or unnecessary complexity.
+                        AI-generated code is not automatically good code,
+                        regardless of how impressive the final result looks.
+                    </p>
+
+                    <p>
+                        That doesn't mean we hate AI or expect everyone to write
+                        everything manually. We use it too, for learning,
+                        debugging, explaining concepts, quick lookups,
+                        researching unfamiliar topics, and improving our
+                        workflow. Using coding agents to explore a codebase,
+                        generate implementations, automate repetitive work, or
+                        experiment with unfamiliar technologies isn't something
+                        we discourage either. What matters is that you don't
+                        blindly accept everything they produce.
+                    </p>
+
+                    <p>
+                        There's a difference between using AI to assist your
+                        programming and letting AI replace your understanding of
+                        programming. You can use an agent to implement an entire
+                        feature, but you should still understand how that
+                        feature works, why certain decisions were made, and what
+                        happens underneath. Read the generated code, question
+                        its decisions, verify its behaviour, and experiment with
+                        it. Don't just accept the result because the agent says
+                        it's finished.
+                    </p>
+
+                    <p>
+                        This is particularly important when you're learning.
+                        Programming isn't just about producing software. It's
+                        also about developing the ability to reason about
+                        problems, understand systems, make design decisions, and
+                        solve things independently. If AI handles every
+                        difficult part for you, you might end up with a working
+                        project without developing the skills needed to
+                        understand or maintain it. Having a portfolio full of
+                        projects doesn't necessarily mean you understand the
+                        engineering behind them.
                     </p>
                     <p>
-                        That doesn't mean we hate AI. We use it too, for
-                        learning, debugging, explaining concepts, quick lookups,
-                        and rewording things so they read better. What we don't
-                        do is paste in raw generated code and call it a day. We
-                        still do the work of understanding and writing things
-                        ourselves.
-                    </p>
-                    <p>
-                        If you want our two cents, using AI as a springboard is
-                        fine, and so is generating boilerplate. Just make sure
-                        you understand everything it gave you and everything it
-                        built. It was never about whether you used AI, it's
-                        about whether you understand the result. Plenty of AI/ML
-                        communities already discuss AI-assisted programming, so
-                        we'll leave that to them and stick to the fundamentals.
-                    </p>
-                    <p>
-                        In short, AI is a tool that helps us learn and work, and
-                        not something to depend on entirely.
+                        You're still responsible for the software you build,
+                        regardless of how much of it was written by an AI. You
+                        cannot shift that responsibility to an agent simply
+                        because it generated the code or made the architectural
+                        decisions.
                     </p>
                 </section>
 
-                <div class="page-media">
-                    <img src="assets/ibm-manual.jpg" alt="IBM manual" />
-                </div>
-
                 <section class="content-section">
-                    <h2 class="content-heading">2. Autodidacticism</h2>
-                    <p>
-                        <a
-                            class="inline-link"
-                            href="https://en.wikipedia.org/wiki/Autodidacticism"
-                            target="_blank"
-                            rel="noopener"
-                            >Autodidacticism</a
-                        >
-                        is a fancy word for self-learning, which means finding
-                        your own resources, experimenting, and building your own
-                        understanding instead of waiting for someone to teach
-                        you. It doesn't mean learning alone, though. Ask
-                        questions, discuss, and learn from others, but the
-                        responsibility for your learning stays with you.
-                    </p>
-                    <p>
-                        This is the core of Nira. We want people who enjoy
-                        figuring things out, and we want everyone to build that
-                        habit.
-                    </p>
-                    <p>
-                        So before you ask a question, do some research. Search
-                        for it, read the documentation, look through resources,
-                        and try things yourself. Still stuck? Then ask. There's
-                        nothing wrong with that.
-                    </p>
-                    <p>
-                        Not sure where to start, or is the problem simply hard?
-                        That's fine too. Just explain what you're trying to do,
-                        what you've already tried, and where you got stuck. That
-                        gives people enough context to actually help.
-                    </p>
-                    <p>
-                        Also, nobody here is a mentor or a teacher. Everyone is
-                        a learner, and some of us just happen to know more about
-                        certain topics than others. We share what we know, but
-                        no one is here to solve your problems for you.
-                    </p>
-                    <p>
-                        What we'd like to avoid are blank questions with no
-                        context and no effort, where someone else is expected to
-                        do all the work.
-                    </p>
-                    <p>
-                        It pays off in the long run, too. Knowing how to search,
-                        read documentation, and experiment is a big part of
-                        becoming a better programmer.
-                    </p>
-                </section>
+                    <h2 class="content-heading">2. No Language Wars</h2>
 
-                <section class="content-section">
-                    <h2 class="content-heading">3. No Referrals</h2>
+                    <blockquote>
+                        "There are only two kinds of languages: the ones people
+                        complain about and the ones nobody uses."
+                        <br />
+                        <strong>Bjarne Stroustrup, Creator of C++</strong>
+                    </blockquote>
+
                     <p>
-                        Nira is a learning community, so we don't offer career
-                        assistance. That means no job referrals, no recommending
-                        members for positions, and no referring anyone to a
-                        company on Nira's behalf. Being a member or a
-                        contributor doesn't entitle you to any of that.
+                        We all have our own preferences when it comes to
+                        programming languages. Some of us prefer C, others
+                        prefer C++, Rust, Zig, Odin, or something else entirely.
+                        That's completely fine. People have different interests,
+                        experience, and ways of approaching programming. We
+                        don't expect everyone to use the same language, nor do
+                        we expect everyone to like the same things.
                     </p>
+
                     <p>
-                        We don't hire through the community either. The people
-                        working on Nira and its projects are here to learn,
-                        teach, experiment, and build something together. Nira
-                        isn't a company, and its members aren't employees.
+                        What we don't want is turning these preferences into
+                        arguments about which language is objectively better or
+                        worse. Statements like "C is terrible", "Rust is
+                        superior", or "Python is not a real programming
+                        language" don't really contribute anything when they're
+                        just personal opinions presented as facts. Better in
+                        what sense? Performance? Memory safety? Productivity?
+                        Readability? There are many ways to evaluate a language,
+                        and the answer depends on what you're trying to achieve.
                     </p>
+
                     <p>
-                        Contributions are voluntary. Whether you help someone,
-                        write documentation, contribute code, organize
-                        something, or work on a community project, please don't
-                        expect to be paid for it. Nira is a non-profit, and we
-                        contribute to learn, share knowledge, and help the
-                        community grow.
+                        A programming language is a tool. Different languages
+                        have different design goals, strengths, limitations, and
+                        trade-offs. Some give you more control, while others
+                        provide more abstractions and safety guarantees. Some
+                        are suited to particular environments or problems, while
+                        others prioritise different things. There is no reason
+                        to expect one language to be the best at everything.
                     </p>
+
+                    <p>As Alan Perlis once said:</p>
+
+                    <blockquote>
+                        "A language that doesn't affect the way you think about
+                        programming, is not worth knowing."
+                    </blockquote>
+
                     <p>
-                        That doesn't mean Nira can't help your career. What you
-                        learn, the projects you build, and the people you meet
-                        can all be useful, and you're free to use them however
-                        you like. But that's a side effect of taking part, and
-                        not a service we provide or a promise we make.
+                        This is one of the reasons we encourage exploring
+                        different languages in the first place. Learning another
+                        language can expose you to different programming models,
+                        design decisions, and ways of solving problems. You
+                        don't have to adopt everything you learn, but
+                        understanding why different languages exist is far more
+                        valuable than arguing about which one deserves to be
+                        used.
                     </p>
+
                     <p>
-                        We're also not a bootcamp, a certification platform, or
-                        a placement program. Contributing won't earn you a
-                        certificate, a referral, a title, or a reward, and we'd
-                        rather not have people join just to collect them. If
-                        that's what you're after, Nira is probably not the right
-                        place, and that's completely fine. Plenty of other
-                        communities focus on exactly that.
+                        That doesn't mean criticism is unwelcome. We absolutely
+                        encourage people to question language design, discuss
+                        limitations, compare approaches, and disagree with one
+                        another. However, there's a difference between technical
+                        criticism and simply disliking something. If you think a
+                        language has a problem, explain what it is and why. Give
+                        people something technical to discuss instead of making
+                        broad statements without any reasoning behind them.
                     </p>
+
                     <p>
-                        To us, Nira is simply a place to learn and build things
-                        together. Whatever career benefits come out of that are
-                        yours to take, but we don't want to turn learning into a
-                        transaction.
+                        For example, instead of saying "C is a bad language",
+                        discuss its manual memory management, undefined
+                        behaviour, or lack of certain safety guarantees. Instead
+                        of saying "Rust is unnecessarily complicated", discuss
+                        its ownership model, borrow checker, or the trade-offs
+                        involved in its design. These are actual technical
+                        discussions where people can exchange knowledge and
+                        learn something from each other.
+                    </p>
+
+                    <p>
+                        We also don't want people pushing their personal
+                        preferences onto others. You can prefer C without
+                        convincing everyone to use C. You can prefer Rust
+                        without treating every other language as inferior. You
+                        can dislike a language without making it your mission to
+                        convince everyone else to dislike it too. Nobody needs
+                        to justify their choice of language simply because
+                        someone else would have chosen differently.
+                    </p>
+
+                    <p>
+                        Please don't turn someone else's project, question, or
+                        discussion into an opportunity to start another language
+                        debate. If someone shares a project written in a
+                        language you dislike, focus on the project itself. If
+                        someone asks for help with a particular language, help
+                        them with the problem instead of arguing about why they
+                        should have chosen something else.
+                    </p>
+
+                    <p>
+                        We understand that disagreements are inevitable, and
+                        we're not trying to prevent people from expressing
+                        strong opinions. What matters is how those opinions are
+                        presented. Keep discussions constructive, respect
+                        different preferences, and don't deliberately provoke
+                        others just to get a reaction. If a discussion starts
+                        going in circles or turns into another language war,
+                        know when to step back.
                     </p>
                 </section>
             </div>

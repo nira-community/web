@@ -15,7 +15,6 @@
     "https://github.com/Juanperias/sv39-rs",
     "https://github.com/akshitvigg/asvid",
     "https://github.com/darshan2456/C_DSA_interactive_suite",
-    // paste more GitHub links here
   ];
 
   var setFilter = function () {};
