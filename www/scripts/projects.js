@@ -3,6 +3,7 @@
   var FEATURED_START = "2026-12";
 
   var PROJECTS = [
+    "https://github.com/waxodium/oroclock",
     "https://github.com/Cryogenicboom/Amunix",
     "https://github.com/NasriAnis/Spider",
     "https://github.com/mejiajuand/traceroute",
