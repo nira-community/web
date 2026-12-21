@@ -116,15 +116,6 @@
     .activity-sidebar {
         grid-column: 3;
         grid-row: 1;
-        position: sticky;
-        top: 16px;
         width: min(100%, 264px);
-    }
-
-    .activity-feed {
-        max-height: calc(100vh - 80px);
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: var(--line) transparent;
     }
 }

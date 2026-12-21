@@ -4,7 +4,7 @@ import { parseProject } from "./github-projects.js";
 
 const panel = document.getElementById("community-activity");
 const feed = document.getElementById("activity-feed");
-const entryLimit = 2;
+const entryLimit = 1;
 
 panel.open = window.matchMedia("(min-width: 1280px)").matches;
 
@@ -72,34 +72,6 @@ function activityGroup(title, url, entries) {
   return group;
 }
 
-/** @return {!Promise<!Array<!Object>>} */
-async function recentBlogs() {
-  const response = await fetch("blogs.html");
-  if (!response.ok) {
-    throw new Error("Blog list unavailable");
-  }
-  const document = new DOMParser().parseFromString(
-    await response.text(),
-    "text/html",
-  );
-  return [...document.querySelectorAll(".blog-card")]
-    .map((card) => {
-      const metadata = card.querySelector(".blog-card-meta");
-      const time = metadata?.querySelector("time");
-      return {
-        title: card
-          .querySelector(".blog-card-title")
-          ?.textContent.trim()
-          .replace(/\s+/g, " "),
-        url: card.getAttribute("href"),
-        author: metadata?.textContent.split("·")[0].trim(),
-        createdAt: time?.dateTime,
-      };
-    })
-    .filter((entry) => entry.title && entry.url)
-    .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
-}
-
 const projects = RECENT_PROJECTS.map((entry) => {
   const project = parseProject(entry.url);
   return project ? { ...project, createdAt: entry.createdAt } : null;
@@ -114,13 +86,3 @@ feed.replaceChildren(
   activityGroup("Recent projects", "projects.html", projects),
   activityGroup("Recent Ricelands", "ricelands.html", desktops),
 );
-recentBlogs()
-  .then((blogs) => {
-    feed.append(activityGroup("Recent blogs", "blogs.html", blogs));
-  })
-  .catch(() => {
-    const group = activityGroup("Recent blogs", "blogs.html", []);
-    group.querySelector(".activity-empty").textContent =
-      "Blog list unavailable.";
-    feed.append(group);
-  });
