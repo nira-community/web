@@ -1,5 +1,5 @@
 import {createElement} from './dom.js';
-import {RICELANDS} from './ricelands-data.js';
+import {RICELANDS} from './community-data.js';
 
 const grid = document.getElementById('ricelands-grid');
 const filters = document.getElementById('ricelands-filters');

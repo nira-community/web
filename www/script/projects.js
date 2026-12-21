@@ -6,7 +6,7 @@ import {
   parseProject,
   projectBanner,
 } from './github-projects.js';
-import {PROJECTS} from './project-data.js';
+import {PROJECTS} from './community-data.js';
 
 const FEATURED_COUNT = 2;
 const FEATURED_START = '2026-12';
