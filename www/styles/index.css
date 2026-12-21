@@ -7,20 +7,7 @@
 }
 
 /* media */
-.page-media {
-    margin: 0 0 40px;
-}
-
-.page-media img,
-.page-media video {
-    display: block;
-    width: 100%;
-    max-width: 250px;
-    height: auto;
-}
-
-.page-media--main img,
-.page-media--main video {
+.page-media--main img {
     width: 100%;
     max-width: 600px;
     height: auto;
@@ -28,40 +15,6 @@
 
 .page-media--main {
     margin-bottom: 20px;
-}
-
-/* sub-headings and topic lists */
-.content-subheading {
-    margin: 24px 0 8px;
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--ink);
-}
-
-.content-section .topic-list {
-    columns: 2;
-    column-gap: 32px;
-}
-
-.topic-list li {
-    break-inside: avoid;
-}
-
-/* embedded wiki */
-.embed-frame {
-    margin: 16px 0 12px;
-    border: 1px solid var(--line);
-    border-radius: 0;
-}
-
-.embed-frame iframe {
-    display: block;
-    width: 100%;
-    height: 600px;
-    border: 0;
-    background: var(--bg);
 }
 
 /* discord widget */
@@ -150,57 +103,9 @@
     white-space: nowrap;
 }
 
-/* github banner */
-.banner-link {
-    display: block;
-    margin-top: 16px;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    line-height: 0;
-    /* removes the gap under the image */
-    transition: border-color 0.15s ease;
-}
-
-.banner-link img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.banner-link:hover {
-    border-color: #ffffff;
-}
-
 /* member projects */
 .content-section[hidden] {
     display: none;
-}
-
-.slider {
-    margin-top: 16px;
-}
-
-.slider-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-}
-
-.slider-track::-webkit-scrollbar {
-    display: none;
-}
-
-.slider-track:focus-visible {
-    outline: 1px solid #ffffff;
-    outline-offset: 4px;
-}
-
-.slider-track .slide {
-    flex: 0 0 100%;
-    margin-top: 0;
-    scroll-snap-align: start;
 }
 
 .slider-controls {
@@ -236,11 +141,6 @@
     background-color: #ffffff;
     border-color: #ffffff;
     outline: none;
-}
-
-.slider-count {
-    font-size: var(--fs-xs);
-    color: var(--muted);
 }
 
 /* featured projects (homepage) */
@@ -345,29 +245,13 @@
     .content-section .arch-items--fields {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
 
-@media (max-width: 640px) {
-    .page-media img,
-    .page-media video {
-        max-width: 240px;
-    }
-
-    .page-media--main img,
-    .page-media--main video {
+    .page-media--main img {
         max-width: 100%;
-    }
-
-    .embed-frame iframe {
-        height: 480px;
     }
 }
 
 @media (max-width: 420px) {
-    .content-section .topic-list {
-        columns: 1;
-    }
-
     .content-section .dw-list {
         grid-template-columns: 1fr;
     }

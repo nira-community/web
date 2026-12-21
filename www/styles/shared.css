@@ -4,13 +4,12 @@
     --ink-soft: #cecece;
     --muted: #9a9a9a;
     --line: #2b2b2b;
-    --accent: #4a9eff;
     --font-sans:
         "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --header-h: 62px;
     --edge: clamp(24px, 8vw, 160px);
 
-    /* nav links, footer links, brand, copyright */
+    /* nav links, footer links, copyright */
     --fs-xs: 0.85rem;
     /* body copy, paragraphs, lists */
     --fs-sm: 1rem;
@@ -59,14 +58,6 @@ body {
     padding: 18px 0;
 }
 
-.site-brand {
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-}
-
 .header-nav {
     display: flex;
     align-items: center;
@@ -84,8 +75,7 @@ body {
         text-decoration-color 0.15s ease;
 }
 
-.header-link:hover,
-.site-brand:hover {
+.header-link:hover {
     color: #0f1214;
     background-color: #ffffff;
     text-decoration-color: #ffffff;
