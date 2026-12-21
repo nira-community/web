@@ -65,6 +65,28 @@
             </div>
         </main>
 
+        <dialog
+            class="rice-viewer"
+            id="ricelands-viewer"
+            aria-labelledby="ricelands-viewer-caption"
+        >
+            <div class="rice-viewer-toolbar">
+                <p id="ricelands-viewer-caption"></p>
+                <button
+                    type="button"
+                    class="rice-viewer-close"
+                    id="ricelands-viewer-close"
+                    aria-label="Close image viewer"
+                    autofocus
+                >
+                    &times;
+                </button>
+            </div>
+            <div class="rice-viewer-stage" id="ricelands-viewer-stage">
+                <img id="ricelands-viewer-image" alt="" />
+            </div>
+        </dialog>
+
         <footer class="site-footer">
             <div class="footer-inner">
                 <nav class="footer-links">

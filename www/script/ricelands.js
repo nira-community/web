@@ -8,9 +8,39 @@ const entries = RICELANDS.filter((entry) =>
   /^assets\/ricelands\/\d+\.(png|jpg|webp|gif)$/.test(entry.image),
 );
 
+const viewer = document.getElementById('ricelands-viewer');
+const viewerImage = document.getElementById('ricelands-viewer-image');
+const viewerCaption = document.getElementById('ricelands-viewer-caption');
+const viewerStage = document.getElementById('ricelands-viewer-stage');
+const viewerClose = document.getElementById('ricelands-viewer-close');
+let activeCard;
+
+function openViewer(entry, trigger) {
+  activeCard = trigger;
+  viewerCaption.textContent = `${entry.title} · ${entry.author}`;
+  viewerImage.src = entry.image;
+  viewerImage.alt = `${entry.title} screenshot`;
+  viewer.showModal();
+}
+
+viewerClose.addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', (event) => {
+  if (event.target === viewer || event.target === viewerStage) {
+    viewer.close();
+  }
+});
+viewer.addEventListener('close', () => {
+  viewerImage.removeAttribute('src');
+  activeCard?.focus();
+  activeCard = undefined;
+});
+
 function card(entry) {
   const article = createElement("article", "featured-card rice-card");
-  const media = createElement("div", "featured-media");
+  const media = createElement("button", "featured-media rice-open");
+  media.type = "button";
+  media.setAttribute("aria-label", `Enlarge ${entry.title}`);
+  article.addEventListener("click", () => openViewer(entry, media));
   const image = createElement("img");
   image.src = entry.image;
   image.alt = `${entry.title} screenshot`;
