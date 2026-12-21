@@ -1,0 +1,37 @@
+/* Keep full screenshots visible within the shared card image area. */
+.rice-card .featured-media img {
+    object-fit: contain;
+    background: #090b0d;
+}
+
+.rice-tags,
+.rice-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rice-filters[hidden] {
+    display: none;
+}
+
+.rice-tag,
+.rice-filter {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-xs);
+}
+
+.rice-filter {
+    cursor: pointer;
+}
+
+.rice-filter:hover,
+.rice-filter:focus-visible,
+.rice-filter[aria-pressed="true"] {
+    background: #ffffff;
+    color: #0f1214;
+}

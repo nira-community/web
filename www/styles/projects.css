@@ -1,0 +1,52 @@
+/* Project author filters */
+
+.author-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: 1px underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+}
+
+.author-btn:hover,
+.author-btn:focus-visible {
+    color: #ffffff;
+    outline: none;
+}
+
+.library-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    font-size: var(--fs-xs);
+    color: var(--ink);
+}
+
+.library-filter[hidden] {
+    display: none;
+}
+
+.library-filter + .library-grid {
+    margin-top: 16px;
+}
+
+.library-filter span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-filter .author-btn {
+    flex: none;
+    color: var(--ink);
+}

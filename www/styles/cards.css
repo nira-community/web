@@ -1,0 +1,106 @@
+/* Cards shared by the project library, featured projects, and Ricelands */
+
+.featured-card {
+    border: 1px solid var(--line);
+}
+
+.featured-media {
+    display: block;
+    border-bottom: 1px solid var(--line);
+}
+
+.featured-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+}
+
+.featured-body {
+    padding: 16px 20px 18px;
+}
+
+.content-section .featured-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.content-section .featured-author {
+    margin: 2px 0 10px;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+}
+
+.featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: var(--fs-xs);
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.library-grid .featured-card,
+.featured-list .featured-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.library-grid .featured-body,
+.featured-list .featured-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.library-grid .featured-desc,
+.featured-list .featured-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 14px;
+    font-size: var(--fs-xs);
+    line-height: 1.7;
+}
+
+.library-grid .featured-links,
+.featured-list .featured-links {
+    margin-top: auto;
+}
+
+@media (max-width: 900px) {
+    .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .library-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* long repo names must wrap instead of pushing the card off screen */
+.featured-card,
+.featured-body {
+    min-width: 0;
+}
+
+.featured-title,
+.featured-author,
+.featured-desc {
+    overflow-wrap: anywhere;
+}
+
+.featured-card[hidden] {
+    display: none !important;
+}
