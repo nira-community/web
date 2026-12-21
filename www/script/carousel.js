@@ -1,14 +1,14 @@
-import {createElement, scrollBehavior} from './dom.js';
+import { createElement, scrollBehavior } from "./dom.js";
 
 /** @param {!HTMLElement} track */
 export function initializeCarousel(track) {
-  const controls = createElement('div', 'slider-controls');
-  const previous = createElement('button', 'slider-btn', '← Prev');
-  const next = createElement('button', 'slider-btn', 'Next →');
-  previous.type = 'button';
-  next.type = 'button';
-  previous.setAttribute('aria-label', 'Previous project');
-  next.setAttribute('aria-label', 'Next project');
+  const controls = createElement("div", "slider-controls");
+  const previous = createElement("button", "slider-btn", "← Prev");
+  const next = createElement("button", "slider-btn", "Next →");
+  previous.type = "button";
+  next.type = "button";
+  previous.setAttribute("aria-label", "Previous project");
+  next.setAttribute("aria-label", "Next project");
   controls.append(previous, next);
   track.after(controls);
 
@@ -17,7 +17,7 @@ export function initializeCarousel(track) {
     const behavior = scrollBehavior();
     const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     if (direction > 0 && atEnd) {
-      track.scrollTo({left: 0, behavior});
+      track.scrollTo({ left: 0, behavior });
     } else if (direction < 0 && track.scrollLeft <= 4) {
       track.scrollTo({ left: track.scrollWidth, behavior });
     } else {
@@ -30,8 +30,8 @@ export function initializeCarousel(track) {
     controls.hidden = track.scrollWidth <= track.clientWidth + 4;
   }
 
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  window.addEventListener('resize', refresh);
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  window.addEventListener("resize", refresh);
   refresh();
 }

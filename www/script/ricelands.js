@@ -8,11 +8,11 @@ const entries = RICELANDS.filter((entry) =>
   /^assets\/ricelands\/\d+\.(png|jpg|webp|gif)$/.test(entry.image),
 );
 
-const viewer = document.getElementById('ricelands-viewer');
-const viewerImage = document.getElementById('ricelands-viewer-image');
-const viewerCaption = document.getElementById('ricelands-viewer-caption');
-const viewerStage = document.getElementById('ricelands-viewer-stage');
-const viewerClose = document.getElementById('ricelands-viewer-close');
+const viewer = document.getElementById("ricelands-viewer");
+const viewerImage = document.getElementById("ricelands-viewer-image");
+const viewerCaption = document.getElementById("ricelands-viewer-caption");
+const viewerStage = document.getElementById("ricelands-viewer-stage");
+const viewerClose = document.getElementById("ricelands-viewer-close");
 let activeCard;
 
 function openViewer(entry, trigger) {
@@ -23,20 +23,21 @@ function openViewer(entry, trigger) {
   viewer.showModal();
 }
 
-viewerClose.addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', (event) => {
+viewerClose.addEventListener("click", () => viewer.close());
+viewer.addEventListener("click", (event) => {
   if (event.target === viewer || event.target === viewerStage) {
     viewer.close();
   }
 });
-viewer.addEventListener('close', () => {
-  viewerImage.removeAttribute('src');
+viewer.addEventListener("close", () => {
+  viewerImage.removeAttribute("src");
   activeCard?.focus();
   activeCard = undefined;
 });
 
 function card(entry) {
   const article = createElement("article", "featured-card rice-card");
+  article.id = `rice-${entry.id}`;
   const media = createElement("button", "featured-media rice-open");
   media.type = "button";
   media.setAttribute("aria-label", `Enlarge ${entry.title}`);

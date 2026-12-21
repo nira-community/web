@@ -1,15 +1,15 @@
-import {initializeCarousel} from './carousel.js';
-import {createElement, scrollBehavior} from './dom.js';
+import { initializeCarousel } from "./carousel.js";
+import { createElement, scrollBehavior } from "./dom.js";
 import {
   getReadme,
   getRepositoryDescription,
   parseProject,
   projectBanner,
-} from './github-projects.js';
-import {PROJECTS} from './community-data.js';
+} from "./github-projects.js";
+import { PROJECTS } from "./community-data.js";
 
 const FEATURED_COUNT = 2;
-const FEATURED_START = '2026-12';
+const FEATURED_START = "2026-12";
 
 /**
  * @param {string} className
@@ -17,11 +17,11 @@ const FEATURED_START = '2026-12';
  * @param {string=} text
  * @return {!HTMLElement}
  */
-function externalLink(className, url, text = '') {
-  const link = createElement('a', className, text);
+function externalLink(className, url, text = "") {
+  const link = createElement("a", className, text);
   link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener';
+  link.target = "_blank";
+  link.rel = "noopener";
   return link;
 }
 
@@ -54,7 +54,7 @@ async function loadProjectDescription(project, description) {
     return;
   }
   const repositoryDescription = await getRepositoryDescription(project);
-  const text = repositoryDescription || (await getReadme(project)).text || '';
+  const text = repositoryDescription || (await getReadme(project)).text || "";
   description.textContent = text;
   if (!text) {
     console.warn(`[projects] No description found for ${project.url}`);
@@ -67,38 +67,38 @@ async function loadProjectDescription(project, description) {
  * @return {!HTMLElement}
  */
 function createProjectCard(project, filterAuthor = undefined) {
-  const card = createElement('article', 'featured-card');
+  const card = createElement("article", "featured-card");
   card.dataset.author = project.author.toLowerCase();
 
-  const media = externalLink('featured-media', project.url);
-  const image = createElement('img');
+  const media = externalLink("featured-media", project.url);
+  const image = createElement("img");
   const fallback = projectBanner(project.slug);
   image.src = project.image || fallback;
   image.alt = `${project.title} preview`;
-  image.loading = 'lazy';
-  image.addEventListener('error', () => {
+  image.loading = "lazy";
+  image.addEventListener("error", () => {
     if (image.src !== fallback) {
       image.src = fallback;
     }
   });
   media.append(image);
 
-  const body = createElement('div', 'featured-body');
-  const title = createElement('h3', 'featured-title', project.title);
-  const author = createElement('p', 'featured-author', 'by ');
+  const body = createElement("div", "featured-body");
+  const title = createElement("h3", "featured-title", project.title);
+  const author = createElement("p", "featured-author", "by ");
   if (filterAuthor) {
-    const button = createElement('button', 'author-btn', project.author);
-    button.type = 'button';
+    const button = createElement("button", "author-btn", project.author);
+    button.type = "button";
     button.title = `Show only projects by ${project.author}`;
-    button.addEventListener('click', () => filterAuthor(project.author));
+    button.addEventListener("click", () => filterAuthor(project.author));
     author.append(button);
   } else {
     author.append(project.author);
   }
 
-  const description = createElement('p', 'featured-desc', project.description);
-  const links = createElement('div', 'featured-links');
-  links.append(externalLink('inline-link', project.url, 'GitHub'));
+  const description = createElement("p", "featured-desc", project.description);
+  const links = createElement("div", "featured-links");
+  links.append(externalLink("inline-link", project.url, "GitHub"));
   body.append(title, author, description, links);
   card.append(media, body);
   loadProjectImage(project, image);
@@ -112,11 +112,11 @@ function createProjectCard(project, filterAuthor = undefined) {
  */
 function featuredProjects(projects) {
   const date = new Date();
-  const month = new URLSearchParams(location.search).get('month');
-  const override = /^(\d{4})-(\d{2})$/.exec(month || '');
+  const month = new URLSearchParams(location.search).get("month");
+  const override = /^(\d{4})-(\d{2})$/.exec(month || "");
   const year = override ? Number(override[1]) : date.getFullYear();
   const monthNumber = override ? Number(override[2]) : date.getMonth() + 1;
-  const [startYear, startMonth] = FEATURED_START.split('-').map(Number);
+  const [startYear, startMonth] = FEATURED_START.split("-").map(Number);
   const elapsed = Math.max(
     0,
     (year - startYear) * 12 + monthNumber - startMonth,
@@ -139,7 +139,7 @@ function initializeFeatured(projects, track) {
       return createProjectCard(project);
     }),
   );
-  document.getElementById('featured').hidden = false;
+  document.getElementById("featured").hidden = false;
   initializeCarousel(track);
 }
 
@@ -148,19 +148,19 @@ function initializeFeatured(projects, track) {
  * @param {!HTMLElement} grid
  */
 function initializeLibrary(projects, grid) {
-  const bar = createElement('div', 'library-filter');
-  const label = createElement('span');
-  const reset = createElement('button', 'author-btn', 'Show all');
-  reset.type = 'button';
+  const bar = createElement("div", "library-filter");
+  const label = createElement("span");
+  const reset = createElement("button", "author-btn", "Show all");
+  reset.type = "button";
   bar.hidden = true;
   bar.append(label, reset);
   grid.before(bar);
 
   /** @param {string=} name */
-  function setFilter(name = '') {
+  function setFilter(name = "") {
     const key = name.toLowerCase();
     let shown = 0;
-    for (const card of grid.querySelectorAll('.featured-card')) {
+    for (const card of grid.querySelectorAll(".featured-card")) {
       card.hidden = Boolean(key && card.dataset.author !== key);
       if (!card.hidden) {
         shown++;
@@ -168,20 +168,20 @@ function initializeLibrary(projects, grid) {
     }
     bar.hidden = !key;
     if (key) {
-      const noun = shown === 1 ? 'project' : 'projects';
+      const noun = shown === 1 ? "project" : "projects";
       label.textContent = `${shown} ${noun} by ${name}`;
     }
     try {
       const url = key
         ? `#author=${encodeURIComponent(key)}`
         : location.pathname + location.search;
-      history.replaceState(null, '', url);
+      history.replaceState(null, "", url);
     } catch {
       // Filtering still works when the browser restricts history access.
     }
   }
 
-  reset.addEventListener('click', () => setFilter());
+  reset.addEventListener("click", () => setFilter());
   grid.append(
     ...projects.map((project) => {
       return createProjectCard(project, (author) => {
@@ -194,7 +194,7 @@ function initializeLibrary(projects, grid) {
     }),
   );
 
-  const wanted = new URLSearchParams(location.hash.slice(1)).get('author');
+  const wanted = new URLSearchParams(location.hash.slice(1)).get("author");
   if (wanted) {
     const match = projects.find((project) => {
       return project.author.toLowerCase() === wanted.toLowerCase();
@@ -206,8 +206,8 @@ function initializeLibrary(projects, grid) {
 }
 
 const projects = PROJECTS.map(parseProject).filter(Boolean);
-const featured = document.getElementById('featured-list');
-const library = document.getElementById('library-grid');
+const featured = document.getElementById("featured-list");
+const library = document.getElementById("library-grid");
 
 if (featured) {
   initializeFeatured(projects, featured);

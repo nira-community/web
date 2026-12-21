@@ -1,0 +1,130 @@
+.home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+    gap: 20px;
+}
+
+.home-layout > .page-inner {
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+}
+
+.activity-sidebar {
+    grid-row: 1;
+    min-width: 0;
+}
+
+.activity-panel {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+}
+
+.activity-panel summary {
+    padding: 10px 12px;
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.activity-panel[open] summary {
+    border-bottom: 1px solid var(--line);
+}
+
+.activity-group {
+    padding: 10px 12px;
+}
+
+.activity-group + .activity-group {
+    border-top: 1px solid var(--line);
+}
+
+.activity-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 7px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.activity-heading a {
+    color: var(--muted);
+    text-underline-offset: 2px;
+}
+
+.activity-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activity-item {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+}
+
+.activity-title {
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+}
+
+.activity-title:hover,
+.activity-title:focus-visible,
+.activity-heading a:hover,
+.activity-heading a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.activity-meta,
+.activity-empty {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.73rem;
+    overflow-wrap: anywhere;
+}
+
+.activity-feed > .activity-empty {
+    padding: 10px 12px;
+}
+
+@media (min-width: 1280px) {
+    .home-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 620px) minmax(0, 1fr);
+        align-items: start;
+        padding-inline: clamp(20px, 3vw, 64px);
+        gap: 24px;
+    }
+
+    .home-layout > .page-inner {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .activity-sidebar {
+        grid-column: 3;
+        grid-row: 1;
+        position: sticky;
+        top: 16px;
+        width: min(100%, 264px);
+    }
+
+    .activity-feed {
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+    }
+}

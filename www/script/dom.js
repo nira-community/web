@@ -4,7 +4,7 @@
  * @param {string=} text
  * @return {!HTMLElement}
  */
-export function createElement(tag, className = '', text = '') {
+export function createElement(tag, className = "", text = "") {
   const element = document.createElement(tag);
   if (className) {
     element.className = className;
@@ -17,7 +17,7 @@ export function createElement(tag, className = '', text = '') {
 
 /** @return {string} */
 export function scrollBehavior() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 'auto'
-    : 'smooth';
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
 }

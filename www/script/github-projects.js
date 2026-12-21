@@ -1,7 +1,7 @@
-import {readCache, writeCache} from './cache.js';
+import { readCache, writeCache } from "./cache.js";
 
 const CACHE_MS = 24 * 60 * 60 * 1000;
-const README_NAMES = ['README.md', 'readme.md', 'Readme.md'];
+const README_NAMES = ["README.md", "readme.md", "Readme.md"];
 const BAD_IMAGE =
   /shields\.io|badge|codecov|travis|zenodo|\/workflows\/|sponsor/i;
 const GOOD_IMAGE =
@@ -13,34 +13,34 @@ const readmeRequests = new Map();
  * @return {?Object}
  */
 export function parseProject(entry) {
-  const project = typeof entry === 'string' ? {url: entry} : entry;
+  const project = typeof entry === "string" ? { url: entry } : entry;
   let parts;
   try {
-    parts = new URL(project.url).pathname.split('/').filter(Boolean);
+    parts = new URL(project.url).pathname.split("/").filter(Boolean);
   } catch {
     return null;
   }
   if (parts.length < 2) {
     return null;
   }
-  const [owner, repository, type, branch = 'HEAD'] = parts;
-  const hasBranch = type === 'tree' || type === 'blob';
+  const [owner, repository, type, branch = "HEAD"] = parts;
+  const hasBranch = type === "tree" || type === "blob";
   const slug = `${owner}/${repository}`;
   const subpath = parts.slice(hasBranch ? 4 : 2);
   const directory = subpath.slice();
   if (directory.length && /\.[a-z0-9]+$/i.test(directory.at(-1))) {
     directory.pop();
   }
-  const ref = hasBranch ? branch : 'HEAD';
+  const ref = hasBranch ? branch : "HEAD";
   const rawRoot = `https://raw.githubusercontent.com/${slug}/${ref}`;
   return {
     url: project.url,
     slug,
     rawRoot,
-    raw: directory.length ? `${rawRoot}/${directory.join('/')}` : rawRoot,
+    raw: directory.length ? `${rawRoot}/${directory.join("/")}` : rawRoot,
     title: project.title || subpath.at(-1) || repository,
     author: project.author || owner,
-    description: project.description || '',
+    description: project.description || "",
     image: project.image,
     isSubfolder: subpath.length > 0,
   };
@@ -60,14 +60,14 @@ export function projectBanner(slug) {
  * @return {string}
  */
 function absoluteImage(url, project) {
-  const path = url.replace(/^<|>$/g, '');
+  const path = url.replace(/^<|>$/g, "");
   if (/^https?:\/\//i.test(path)) {
     return path;
   }
-  if (path.startsWith('/')) {
+  if (path.startsWith("/")) {
     return project.rawRoot + path;
   }
-  return `${project.raw}/${path.replace(/^\.\//, '')}`;
+  return `${project.raw}/${path.replace(/^\.\//, "")}`;
 }
 
 /**
@@ -84,7 +84,7 @@ function firstImage(text, project) {
       return absoluteImage(url, project);
     }
   }
-  return '';
+  return "";
 }
 
 /**
@@ -114,19 +114,19 @@ function firstParagraph(text) {
     paragraph.push(trimmed);
   }
   const summary = paragraph
-    .join(' ')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_`~]/g, '')
-    .replace(/\s+/g, ' ')
+    .join(" ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .replace(/\s+/g, " ")
     .trim();
   if (summary.length <= 220) {
     return summary;
   }
   const cut = summary.slice(0, 220);
-  const sentenceEnd = cut.lastIndexOf('. ');
+  const sentenceEnd = cut.lastIndexOf(". ");
   return sentenceEnd > 80
     ? cut.slice(0, sentenceEnd + 1)
-    : cut.replace(/\s+\S*$/, '') + '…';
+    : cut.replace(/\s+\S*$/, "") + "…";
 }
 
 /**
@@ -135,7 +135,7 @@ function firstParagraph(text) {
  */
 async function fetchReadme(project) {
   const key = `nira-readme-${project.raw}`;
-  const cached = readCache('localStorage', key, CACHE_MS);
+  const cached = readCache("localStorage", key, CACHE_MS);
   if (cached) {
     return cached;
   }
@@ -150,7 +150,7 @@ async function fetchReadme(project) {
         img: firstImage(text, project),
         text: firstParagraph(text),
       };
-      writeCache('localStorage', key, data);
+      writeCache("localStorage", key, data);
       return data;
     } catch {
       // Try the next README filename.
@@ -176,11 +176,11 @@ export function getReadme(project) {
  */
 export async function getRepositoryDescription(project) {
   if (project.isSubfolder) {
-    return '';
+    return "";
   }
   const key = `nira-repo-${project.slug}`;
-  const cached = readCache('localStorage', key, CACHE_MS);
-  if (typeof cached === 'string') {
+  const cached = readCache("localStorage", key, CACHE_MS);
+  if (typeof cached === "string") {
     return cached;
   }
   try {
@@ -188,13 +188,13 @@ export async function getRepositoryDescription(project) {
       `https://api.github.com/repos/${project.slug}`,
     );
     if (!response.ok) {
-      return '';
+      return "";
     }
     const data = await response.json();
-    const description = data.description || '';
-    writeCache('localStorage', key, description);
+    const description = data.description || "";
+    writeCache("localStorage", key, description);
     return description;
   } catch {
-    return '';
+    return "";
   }
 }

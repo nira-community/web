@@ -20,6 +20,7 @@
         <link rel="stylesheet" href="styles/shared.css" />
         <link rel="stylesheet" href="styles/cards.css" />
         <link rel="stylesheet" href="styles/index.css" />
+        <link rel="stylesheet" href="styles/activity.css" />
     </head>
 
     <body>
@@ -39,7 +40,7 @@
             </div>
         </header>
 
-        <main class="page">
+        <main class="page home-layout">
             <div class="page-inner">
                 <div class="page-media--main">
                     <img src="assets/banner.png" alt="banner" />
@@ -179,6 +180,14 @@
                     </p>
                 </section>
             </div>
+            <aside class="activity-sidebar" aria-label="Community activity">
+                <details class="activity-panel" id="community-activity" open>
+                    <summary>Community Activity</summary>
+                    <div class="activity-feed" id="activity-feed">
+                        <p class="activity-empty">Loading activity…</p>
+                    </div>
+                </details>
+            </aside>
         </main>
 
         <footer class="site-footer">
@@ -212,5 +221,6 @@
         <script type="module" src="script/back-to-top.js"></script>
 
         <script type="module" src="script/discord-widget.js"></script>
+        <script type="module" src="script/activity.js"></script>
     </body>
 </html>
