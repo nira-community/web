@@ -123,39 +123,7 @@
                 <p class="copyright">&copy; Nira 2026</p>
             </div>
         </footer>
-        <script>
-            document.querySelectorAll("[data-invite]").forEach(function (card) {
-                fetch(
-                    "https://discord.com/api/v10/invites/" +
-                        card.dataset.invite +
-                        "?with_counts=true",
-                )
-                    .then(function (r) {
-                        if (!r.ok) throw new Error(r.status);
-                        return r.json();
-                    })
-                    .then(function (data) {
-                        var guild = data.guild;
-                        if (!guild) return;
-                        card.querySelector(".partner-title").textContent =
-                            guild.name;
-                        if (guild.icon) {
-                            card.querySelector(".partner-icon").src =
-                                "https://cdn.discordapp.com/icons/" +
-                                guild.id +
-                                "/" +
-                                guild.icon +
-                                ".png?size=128";
-                        }
-                        card.querySelector(".partner-meta").textContent =
-                            data.approximate_presence_count +
-                            " online \u00b7 " +
-                            data.approximate_member_count +
-                            " members";
-                    })
-                    .catch(function () {});
-            });
-        </script>
-        <script src="scripts/back-to-top.js"></script>
+        <script type="module" src="script/partners.js"></script>
+        <script type="module" src="script/back-to-top.js"></script>
     </body>
 </html>
