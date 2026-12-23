@@ -26,7 +26,9 @@
             <div class="header-inner">
                 <nav class="header-nav">
                     <a class="header-link" href="index.html">Home</a>
-                    <a class="header-link" href="#" aria-current="page">Policies</a>
+                    <a class="header-link" href="#" aria-current="page"
+                        >Policies</a
+                    >
                     <a class="header-link" href="https://niralowlevel.wiki/"
                         >Wiki</a
                     >
@@ -62,77 +64,73 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             >Vibe coding</a
-                        >
-                        is a way of developing software where you primarily
-                        describe what you want to an AI and let it handle the
-                        implementation. You focus on the outcome rather than
+                        > is a way of developing software where you
+                        mainly describe what you want to an AI and let it handle
+                        the implementation. You focus on the result instead of
                         writing and understanding the code yourself. This can
-                        involve repeatedly prompting AI tools or using coding
-                        agents to plan, implement, test, debug, and modify an
-                        entire project.
+                        mean repeatedly asking AI tools or using coding agents
+                        to plan, implement, test, fix, and change an entire
+                        project.
                     </p>
 
                     <p>
-                        We're against it, and the reason is rather simple. It
-                        takes away much of the actual learning process. Nira is
-                        about understanding low-level systems, and that
-                        understanding comes from reading, experimenting, getting
-                        things wrong, debugging, and eventually figuring out why
-                        something works. If an AI handles all those difficult
-                        parts for you, you're skipping the very process that
-                        helps you develop as a programmer.
+                        We don't support it, and the reason is simple. It
+                        removes a lot of the learning process. Nira is about
+                        understanding low-level systems, and that understanding
+                        comes from reading, experimenting, making mistakes,
+                        debugging, and eventually figuring out why something
+                        works. If an AI handles all those difficult parts for
+                        you, you're skipping the process that helps you develop
+                        as a programmer.
                     </p>
 
                     <p>
-                        We also understand that AI-assisted development has
-                        changed considerably. Modern coding agents can do much
-                        more than generate small code snippets. They can explore
-                        entire codebases, plan implementations, make
-                        architectural decisions, work across multiple files, run
-                        tests, debug errors, and build reasonably complex
+                        We understand that AI-assisted development has changed a
+                        lot. Today's coding agents can do much more than just
+                        generate small pieces of code. They can explore entire
+                        codebases, plan how to implement code, make decisions
+                        about architecture, work across multiple files, run
+                        tests, fix errors, and build reasonably complex
                         software. They can even produce well-structured projects
-                        with proper separation of concerns and maintainable
-                        code. There's no point pretending these tools are
-                        incapable of doing serious engineering work. They
-                        clearly can.
+                        with clear separation of concerns and code that is easy
+                        to maintain. These tools are capable of serious
+                        engineering work.
                     </p>
 
                     <p>
-                        However, producing good software and understanding how
-                        that software works are two different things. An agent
-                        might build a well-organised codebase, but do you
-                        understand why that architecture was chosen? Do you
-                        understand the dependencies, abstractions, memory
-                        management, data flow, and design decisions involved?
-                        Can you identify when something is unnecessarily
-                        complicated or when an implementation is fundamentally
-                        wrong? Can you maintain and extend the project without
-                        relying entirely on the same agent? These are important
-                        questions, especially when you're learning.
+                        However, making good software and understanding how it
+                        works are two different things. An agent might build a
+                        well-organized codebase, but do you understand why that
+                        architecture was chosen? Do you understand the
+                        dependencies, abstractions, memory management, data
+                        flow, and design decisions involved? Can you identify
+                        when something is unnecessarily complicated or when an
+                        implementation is fundamentally wrong? Can you maintain
+                        and extend the project without relying entirely on the
+                        same agent? These are important questions, especially
+                        when you're learning.
                     </p>
 
                     <p>
-                        There's also a bigger problem with blindly trusting
-                        generated output. Just because something works doesn't
-                        mean it's correct, reliable, or even safe. Passing tests
-                        doesn't guarantee that every edge case has been handled.
-                        A project can have a clean architecture and still
-                        contain security vulnerabilities, memory safety issues,
-                        poor design decisions, or unnecessary complexity.
-                        AI-generated code is not automatically good code,
-                        regardless of how impressive the final result looks.
+                        It's important not to trust generated output too much.
+                        Something might work, but that doesn't mean it's
+                        correct, reliable, or safe. Passing tests doesn't
+                        guarantee that every edge case has been handled. A
+                        project can have a clean architecture and still have
+                        security problems, memory safety issues, poor design
+                        decisions, or unnecessary complexity. Just because
+                        AI-generated code produces a good result doesn't mean
+                        it's good code.
                     </p>
 
                     <p>
-                        That doesn't mean we hate AI or expect everyone to write
-                        everything manually. We use it too, for learning,
+                        AI is a useful tool, and we use it for learning,
                         debugging, explaining concepts, quick lookups,
                         researching unfamiliar topics, and improving our
-                        workflow. Using coding agents to explore a codebase,
-                        generate implementations, automate repetitive work, or
-                        experiment with unfamiliar technologies isn't something
-                        we discourage either. What matters is that you don't
-                        blindly accept everything they produce.
+                        workflow. We also use coding agents to explore
+                        codebases, implement features, automate repetitive work,
+                        and try unfamiliar technologies. Review and verify what
+                        they produce.
                     </p>
 
                     <p>
@@ -140,14 +138,12 @@
                         including simple static websites and bot integrations.
                         Other projects were developed without agents. In either
                         case, we review changes and test them repeatedly before
-                        releasing them into production.
-                    </p>
+                        releasing them into production. Even outside of
+                        learning, we prefer to avoid relying on vibe coding and
+                        take responsibility for the software we build. If you
+                        use AI to assist with a project, be transparent about
+                        its involvement and include an
 
-                    <p>
-                        Even outside of learning, we prefer to avoid relying on
-                        vibe coding and take responsibility for the software we
-                        build. If you use AI to assist with a project, be
-                        transparent about its involvement and include an
                         <a
                             href="https://ai-declaration.md"
                             class="inline-link"
@@ -158,35 +154,33 @@
                     </p>
 
                     <p>
-                        There's a difference between using AI to assist your
+                        There's a difference between using AI to help you with
                         programming and letting AI replace your understanding of
                         programming. You can use an agent to implement an entire
                         feature, but you should still understand how that
                         feature works, why certain decisions were made, and what
                         happens underneath. Read the generated code, question
-                        its decisions, verify its behaviour, and experiment with
+                        its decisions, verify its behavior, and experiment with
                         it. Don't just accept the result because the agent says
                         it's finished.
                     </p>
 
                     <p>
-                        This is particularly important when you're learning.
-                        Programming isn't just about producing software. It's
-                        also about developing the ability to reason about
-                        problems, understand systems, make design decisions, and
-                        solve things independently. If AI handles every
-                        difficult part for you, you might end up with a working
-                        project without developing the skills needed to
-                        understand or maintain it. Having a portfolio full of
-                        projects doesn't necessarily mean you understand the
-                        engineering behind them.
+                        This is especially important when you're learning.
+                        Programming isn't just about making software. It's also
+                        about learning to reason about problems, understand
+                        systems, make design decisions, and solve problems
+                        independently. If AI handles every difficult part for
+                        you, you might end up with a working project but without
+                        the skills needed to understand or maintain it. Having a
+                        portfolio full of projects doesn't necessarily mean you
+                        understand the engineering behind them.
                     </p>
                     <p>
-                        You're still responsible for the software you build,
-                        regardless of how much of it was written by an AI. You
-                        cannot shift that responsibility to an agent simply
-                        because it generated the code or made the architectural
-                        decisions.
+                        You're responsible for the software you build,
+                        regardless of how much was written by AI. That
+                        responsibility stays with you when an agent generates
+                        code or makes architectural decisions.
                     </p>
                 </section>
 
@@ -204,35 +198,35 @@
                     </blockquote>
 
                     <p>
-                        We all have our own preferences when it comes to
-                        programming languages. Some of us prefer C, others
-                        prefer C++, Rust, Zig, Odin, or something else entirely.
-                        That's completely fine. People have different interests,
-                        experience, and ways of approaching programming. We
-                        don't expect everyone to use the same language, nor do
-                        we expect everyone to like the same things.
+                        Everyone has their own favorite programming language.
+                        Some like C, some like C++, Rust, Zig, Odin, or
+                        something else. That's okay. People have different
+                        interests, experience, and ways of doing things. We
+                        don't expect everyone to use the same language, and we
+                        don't expect everyone to like the same things.
                     </p>
 
                     <p>
-                        What we don't want is turning these preferences into
+                        We don't want personal preferences to turn into
                         arguments about which language is objectively better or
-                        worse. Statements like "C++ is terrible", "Rust is
-                        superior", or "Python is not a real programming
-                        language" don't really contribute anything when they're
-                        just personal opinions presented as facts. Better in
-                        what sense? Performance? Memory safety? Productivity?
-                        Readability? There are many ways to evaluate a language,
-                        and the answer depends on what you're trying to achieve.
+                        worse. Statements like "C++ is terrible," "Rust is
+                        superior," or "Python is not a real programming
+                        language" don't help. They're just personal opinions
+                        presented as facts. In what sense is it better?
+                        Performance? Memory safety? Productivity? Readability?
+                        There are many ways to evaluate a language. The answer
+                        depends on what you're trying to achieve.
                     </p>
 
                     <p>
                         A programming language is a tool. Different languages
-                        have different design goals, strengths, limitations, and
-                        trade-offs. Some give you more control, while others
-                        provide more abstractions and safety guarantees. Some
-                        are suited to particular environments or problems, while
-                        others prioritise different things. There is no reason
-                        to expect one language to be the best at everything.
+                        have different goals for how they are designed. They
+                        have different strengths, limitations, and trade-offs.
+                        Some give you more control, while others provide more
+                        abstractions and safety guarantees. Some are suited to
+                        particular environments or problems, while others
+                        prioritize different things. There is no reason to
+                        expect one language to be the best at everything.
                     </p>
 
                     <p>As Alan Perlis once said:</p>
@@ -243,33 +237,33 @@
                     </blockquote>
 
                     <p>
-                        This is one of the reasons we encourage exploring
-                        different languages in the first place. Learning another
-                        language can expose you to different programming models,
-                        design decisions, and ways of solving problems. You
-                        don't have to adopt everything you learn, but
-                        understanding why different languages exist is far more
-                        valuable than arguing about which one deserves to be
-                        used.
+                        We encourage you to explore different languages because
+                        they introduce different ways of thinking about
+                        programming. You can learn about different programming
+                        models, design decisions, and approaches to solving
+                        problems. You don't have to adopt everything you learn.
+                        Understanding why different languages exist is valuable
+                        in its own right.
                     </p>
 
                     <p>
-                        That doesn't mean criticism is unwelcome. We absolutely
-                        encourage people to question language design, discuss
-                        limitations, compare approaches, and disagree with one
-                        another. However, there's a difference between technical
-                        criticism and simply disliking something. If you think a
-                        language has a problem, explain what it is and why. Give
-                        people something technical to discuss instead of making
-                        broad statements without any reasoning behind them.
+                        That doesn't mean criticism is unwelcome. We encourage
+                        people to question how languages are designed, discuss
+                        their limitations, compare different approaches, and
+                        disagree with one another. However, there's a difference
+                        between technical criticism and simply disliking
+                        something. If you think a language has a problem,
+                        explain what it is and why. Give people something
+                        technical to discuss instead of making broad statements
+                        without any reasoning behind them.
                     </p>
 
                     <p>
-                        For example, instead of simply saying "C++ is bloated",
+                        For example, instead of just saying "C++ is bloated,"
                         explain what you mean by that. Are you referring to its
                         large language specification, complex features, backward
                         compatibility requirements, or the amount of abstraction
-                        it offers? You can absolutely criticise these design
+                        it offers? You can absolutely criticize these design
                         choices and discuss whether they are worth the
                         trade-offs. The point is to give people something
                         technical to discuss rather than making broad statements
@@ -277,35 +271,33 @@
                     </p>
 
                     <p>
-                        We also don't want people pushing their personal
-                        preferences onto others. You can prefer C without
-                        convincing everyone to use C. You can prefer Rust
-                        without treating every other language as inferior. You
-                        can dislike a language without making it your mission to
-                        convince everyone else to dislike it too. Nobody needs
-                        to justify their choice of language simply because
-                        someone else would have chosen differently.
+                        We also don't want people to force their personal
+                        preferences on others. You can like C without making
+                        everyone use it. You can like Rust without thinking
+                        every other language is worse. You can dislike a
+                        language without trying to make everyone else dislike it
+                        too. Nobody needs to explain their choice of language
+                        just because someone else would have chosen differently.
                     </p>
 
                     <p>
-                        Please don't turn someone else's project, question, or
-                        discussion into an opportunity to start another language
-                        debate. If someone shares a project written in a
-                        language you dislike, focus on the project itself. If
-                        someone asks for help with a particular language, help
-                        them with the problem instead of arguing about why they
-                        should have chosen something else.
+                        Please don't use someone else's project, question, or
+                        discussion as a chance to start another language debate.
+                        If someone shares a project written in a language you
+                        don't like, focus on the project itself. If someone asks
+                        for help with a particular language, help them with the
+                        problem instead of arguing about why they should have
+                        chosen something else.
                     </p>
 
                     <p>
-                        We understand that disagreements are inevitable, and
-                        we're not trying to prevent people from expressing
-                        strong opinions. What matters is how those opinions are
-                        presented. Keep discussions constructive, respect
-                        different preferences, and don't deliberately provoke
-                        others just to get a reaction. If a discussion starts
-                        going in circles or turns into another language war,
-                        know when to step back.
+                        We understand that people will disagree, and we're not
+                        trying to stop people from expressing strong opinions.
+                        What matters is how those opinions are presented. Keep
+                        discussions constructive, respect different preferences,
+                        and don't deliberately provoke others just to get a
+                        reaction. If a discussion starts going in circles or
+                        turns into an argument, know when to step back.
                     </p>
                 </section>
             </div>
