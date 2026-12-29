@@ -211,22 +211,14 @@
 
 .topic-dot::before {
     content: "";
-    width: 7px;
-    height: 7px;
-    background: currentColor;
-    border-radius: 50%;
-    opacity: 0.55;
+    width: 9px;
+    height: 9px;
+    border: 1px solid currentColor;
 }
 
-.topic-dot:hover::before,
 .topic-dot[aria-current]::before {
     background: white;
-    opacity: 1;
-}
-
-.topic-dot[aria-current]::before {
-    width: 18px;
-    border-radius: 4px;
+    border-color: white;
 }
 
 .topic-controls button:hover {
