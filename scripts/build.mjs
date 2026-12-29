@@ -14,7 +14,7 @@ const pages = [
     description:
       "A non-profit community built by self-learners interested in low-level systems programming and Linux.",
     cards: true,
-    scripts: ["projects", "discord-widget"],
+    scripts: ["projects", "discord-widget", "topics"],
   },
   {
     name: "policies",
