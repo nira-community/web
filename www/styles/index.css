@@ -161,20 +161,20 @@
 }
 
 .topic {
-    color: #101519;
-    border-radius: 5px;
+    background: var(--bg);
+    color: #fff;
+    border: 1px solid var(--line);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.topic.languages {
-    background: #a8caff;
+.topic[open] {
+    background: #fff;
+    color: var(--bg);
+    border-color: #fff;
 }
 
-.topic.systems {
-    background: #cbb6fa;
-}
-
-.topic.linux {
-    background: #99dfbf;
+.topic li:last-child {
+    opacity: 0.7;
 }
 
 .topic summary {
@@ -193,7 +193,7 @@
 .topic ul {
     margin: 0 14px;
     padding: 10px 0 14px;
-    border-top: 1px solid #10151940;
+    border-top: 1px solid #0003;
     font-size: 0.9rem;
     line-height: 1.8;
     color: inherit;
