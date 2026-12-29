@@ -37,3 +37,11 @@ the form. You can also add a file directly under `www/data/blogs/`.
 Use the original publication date in YYYY-MM-DD format and a public HTTPS
 link. Tags are optional. Merging into main publishes the article link on
 the next successful Pages build.
+
+The form, blog pull request check and build compare article links without
+fragments, trailing slashes or common tracking parameters. Other query
+parameters are preserved. A duplicate stops the build and names both files.
+
+The public Pages URL in `scripts/build.mjs` sets canonical and sharing links.
+If the logo changes, update the 600px and 1200px WebP banners and the
+1200 × 630 social JPEG alongside the original PNG in `www/assets/`.

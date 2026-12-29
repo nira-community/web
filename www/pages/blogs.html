@@ -12,8 +12,9 @@
         <form id="blog-form" action="https://github.com/nira-community/web/new/main/www/data/blogs" hidden>
             <p>Share a published article. Review the generated file on GitHub and open a pull request. It will appear here after a maintainer merges it.</p>
             <label>Article URL
-                <input name="url" type="url" placeholder="https://" required pattern="https://.+" title="Enter an HTTPS article link" />
+                <input name="url" aria-describedby="blog-url-error" type="url" placeholder="https://" required pattern="https://.+" title="Enter an HTTPS article link" />
             </label>
+            <p id="blog-url-error" role="status" hidden></p>
             <label>Title
                 <input name="title" required maxlength="200" />
             </label>

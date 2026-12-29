@@ -146,3 +146,8 @@
 #blog-form button {
     justify-self: start;
 }
+
+#blog-url-error {
+    color: #ffb4a8;
+    margin-top: -8px;
+}

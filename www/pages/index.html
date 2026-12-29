@@ -1,7 +1,14 @@
 <main class="page">
     <div class="page-inner">
         <div class="page-media--main">
-            <img src="assets/banner.png" alt="Nira" />
+            <picture>
+                <source
+                    type="image/webp"
+                    srcset="assets/banner-600.webp 600w, assets/banner-1200.webp 1200w"
+                    sizes="(max-width: 640px) calc(100vw - 40px), 600px"
+                />
+                <img src="assets/banner.png" width="1500" height="500" fetchpriority="high" alt="Nira" />
+            </picture>
         </div>
 
         <section class="content-section">

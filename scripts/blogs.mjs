@@ -1,3 +1,4 @@
+import { articleKey } from "../www/script/blog-url.mjs";
 import { escapeHtml, records } from "./community.mjs";
 
 const published = new Intl.DateTimeFormat("en-US", {
@@ -55,7 +56,17 @@ function article({ title, author, date, url, tags = [] }) {
 }
 
 export async function blogList() {
-  const posts = await records("blogs", validate);
+  const seen = new Map();
+  const posts = await records("blogs", (post, file) => {
+    validate(post, file);
+    const key = articleKey(post.url);
+    if (seen.has(key)) {
+      throw new Error(
+        `Duplicate article URL in blogs/${file} and blogs/${seen.get(key)}: ${key}`,
+      );
+    }
+    seen.set(key, file);
+  });
   if (!posts.length) return "<li>No articles have been published yet.</li>";
   return posts
     .sort((a, b) => b.date.localeCompare(a.date))

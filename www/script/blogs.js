@@ -1,6 +1,24 @@
+import { articleKey } from "./blog-url.mjs";
+
 const toggle = document.getElementById("submit-blog");
 const form = document.getElementById("blog-form");
 const copy = document.getElementById("blog-copy");
+
+const urlField = form.elements.url;
+const error = document.getElementById("blog-url-error");
+const published = new Set(
+  [...document.querySelectorAll(".blog-card")].map(link => articleKey(link.href)),
+);
+
+function checkDuplicate() {
+  const value = urlField.value.trim();
+  const duplicate = URL.canParse(value) && published.has(articleKey(value));
+  const message = duplicate ? "This article is already listed on Nira." : "";
+  urlField.setCustomValidity(message);
+  error.hidden = !duplicate;
+  error.textContent = message;
+  return duplicate;
+}
 
 toggle.hidden = false;
 toggle.addEventListener("click", () => {
@@ -12,10 +30,15 @@ toggle.addEventListener("click", () => {
 form.addEventListener("input", (event) => {
   copy.hidden = true;
   event.target.setCustomValidity("");
+  if (event.target === urlField) checkDuplicate();
 });
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  if (checkDuplicate()) {
+    form.reportValidity();
+    return;
+  }
   const post = Object.fromEntries(new FormData(form));
   for (const key of ["author", "title", "url"]) {
     post[key] = post[key].trim();

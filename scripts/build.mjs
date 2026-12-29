@@ -5,6 +5,7 @@ import { desktops, gallery, projectUrls } from "./community.mjs";
 
 const source = new URL("../www/", import.meta.url);
 const output = new URL("../dist/", import.meta.url);
+const site = new URL("https://nira-community.github.io/web/");
 const pages = [
   {
     name: "index",
@@ -76,6 +77,9 @@ async function buildPage(page) {
   const styles = page.cards ? ["cards", page.name] : [page.name];
   const slots = {
     title: page.title,
+    shareTitle: page.name === "index" ? "Nira" : `${page.title} · Nira`,
+    canonical: new URL(page.name === "index" ? "./" : `${page.name}.html`, site).href,
+    shareImage: new URL("assets/social.jpg", site).href,
     description: page.description,
     bodyClass: page.wide ? ' class="page-wide"' : "",
     navigation: navigation(page),
@@ -108,6 +112,9 @@ for (const path of [
   "styles",
   "script",
   "assets/banner.png",
+  "assets/banner-600.webp",
+  "assets/banner-1200.webp",
+  "assets/social.jpg",
   "assets/fav.jpg",
   ...entries.map((e) => e.image),
 ]) {
