@@ -31,10 +31,6 @@
     color: var(--ink);
 }
 
-.library-filter[hidden] {
-    display: none;
-}
-
 .library-filter + .library-grid {
     margin-top: 16px;
 }

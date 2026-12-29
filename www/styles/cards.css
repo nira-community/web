@@ -1,6 +1,9 @@
 /* Cards shared by the project library, featured projects, and Ricelands */
 
 .featured-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     border: 1px solid var(--line);
 }
 
@@ -17,6 +20,10 @@
 }
 
 .featured-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
     padding: 16px 20px 18px;
 }
 
@@ -35,6 +42,7 @@
 }
 
 .featured-links {
+    margin-top: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 6px 20px;
@@ -48,21 +56,7 @@
     margin-top: 20px;
 }
 
-.library-grid .featured-card,
-.featured-list .featured-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.library-grid .featured-body,
-.featured-list .featured-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-}
-
-.library-grid .featured-desc,
-.featured-list .featured-desc {
+.content-section .featured-desc {
     display: -webkit-box;
     -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
@@ -70,11 +64,6 @@
     margin: 0 0 14px;
     font-size: var(--fs-xs);
     line-height: 1.7;
-}
-
-.library-grid .featured-links,
-.featured-list .featured-links {
-    margin-top: auto;
 }
 
 @media (max-width: 900px) {
@@ -90,17 +79,8 @@
 }
 
 /* long repo names must wrap instead of pushing the card off screen */
-.featured-card,
-.featured-body {
-    min-width: 0;
-}
-
 .featured-title,
 .featured-author,
 .featured-desc {
     overflow-wrap: anywhere;
-}
-
-.featured-card[hidden] {
-    display: none !important;
 }

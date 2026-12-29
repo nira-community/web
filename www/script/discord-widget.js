@@ -67,9 +67,8 @@ function render(data, widget, count, list) {
     return;
   }
 
-  count.textContent = online.toLocaleString();
-  count.parentNode.lastChild.textContent =
-    online === 1 ? " member online" : " members online";
+  const noun = online === 1 ? "member" : "members";
+  count.textContent = `${online.toLocaleString()} ${noun} online`;
   list.replaceChildren(...members.map(createMember));
   widget.hidden = false;
 }

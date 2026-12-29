@@ -1,22 +1,24 @@
 import { readCache, writeCache } from "./cache.js";
 
 const CACHE_MS = 24 * 60 * 60 * 1000;
+const FETCH_TIMEOUT_MS = 6000;
 const README_NAMES = ["README.md", "readme.md", "Readme.md"];
 const BAD_IMAGE =
   /shields\.io|badge|codecov|travis|zenodo|\/workflows\/|sponsor/i;
 const GOOD_IMAGE =
   /\.(png|jpe?g|gif|webp)(\?|#|$)|user-attachments|user-images\.githubusercontent/i;
-const readmeRequests = new Map();
 
 /**
- * @param {string|!Object} entry
+ * @param {string} url
  * @return {?Object}
  */
-export function parseProject(entry) {
-  const project = typeof entry === "string" ? { url: entry } : entry;
+export function parseProject(url) {
   let parts;
   try {
-    parts = new URL(project.url).pathname.split("/").filter(Boolean);
+    const repo = new URL(url);
+    if (repo.origin !== "https://github.com" || repo.username || repo.password)
+      return null;
+    parts = repo.pathname.split("/").filter(Boolean);
   } catch {
     return null;
   }
@@ -34,14 +36,12 @@ export function parseProject(entry) {
   const ref = hasBranch ? branch : "HEAD";
   const rawRoot = `https://raw.githubusercontent.com/${slug}/${ref}`;
   return {
-    url: project.url,
+    url,
     slug,
     rawRoot,
     raw: directory.length ? `${rawRoot}/${directory.join("/")}` : rawRoot,
-    title: project.title || subpath.at(-1) || repository,
-    author: project.author || owner,
-    description: project.description || "",
-    image: project.image,
+    title: subpath.at(-1) || repository,
+    author: owner,
     isSubfolder: subpath.length > 0,
   };
 }
@@ -133,7 +133,7 @@ function firstParagraph(text) {
  * @param {!Object} project
  * @return {!Promise<!Object>}
  */
-async function fetchReadme(project) {
+export async function getReadme(project) {
   const key = `nira-readme-${project.raw}`;
   const cached = readCache("localStorage", key, CACHE_MS);
   if (cached) {
@@ -141,10 +141,11 @@ async function fetchReadme(project) {
   }
   for (const name of README_NAMES) {
     try {
-      const response = await fetch(`${project.raw}/${name}`);
-      if (!response.ok) {
-        continue;
-      }
+      const response = await fetch(`${project.raw}/${name}`, {
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (response.status === 404) continue;
+      if (!response.ok) break;
       const text = await response.text();
       const data = {
         img: firstImage(text, project),
@@ -153,21 +154,10 @@ async function fetchReadme(project) {
       writeCache("localStorage", key, data);
       return data;
     } catch {
-      // Try the next README filename.
+      break;
     }
   }
   return {};
-}
-
-/**
- * @param {!Object} project
- * @return {!Promise<!Object>}
- */
-export function getReadme(project) {
-  if (!readmeRequests.has(project.raw)) {
-    readmeRequests.set(project.raw, fetchReadme(project));
-  }
-  return readmeRequests.get(project.raw);
 }
 
 /**
@@ -186,6 +176,7 @@ export async function getRepositoryDescription(project) {
   try {
     const response = await fetch(
       `https://api.github.com/repos/${project.slug}`,
+      { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) },
     );
     if (!response.ok) {
       return "";

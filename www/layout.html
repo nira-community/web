@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{title}}</title>
+        <meta name="description" content="{{description}}" />
+        <link rel="icon" href="assets/fav.jpg" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="styles/shared.css" />
+        {{styles}}
+    </head>
+
+    <body{{bodyClass}}>
+        <header class="site-header">
+            <div class="header-inner">
+                <nav class="header-nav" aria-label="Main">
+                    {{navigation}}
+                </nav>
+            </div>
+        </header>
+
+        {{content}}
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <nav class="footer-links" aria-label="Social links">
+                    <a
+                        href="https://discord.gg/{{invite}}"
+                        target="_blank"
+                        rel="noopener"
+                        >Discord</a
+                    >
+                    <a
+                        href="https://github.com/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >GitHub</a
+                    >
+                    <a
+                        href="https://www.linkedin.com/company/nira-community"
+                        target="_blank"
+                        rel="noopener"
+                        >LinkedIn</a
+                    >
+                </nav>
+
+                <p class="copyright">&copy; Nira 2026</p>
+            </div>
+        </footer>
+
+        <script type="module" src="script/back-to-top.js"></script>
+        {{scripts}}
+    </body>
+</html>

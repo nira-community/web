@@ -2,8 +2,8 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"] 
-  workflow_dispatch:      
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,16 +24,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate community data
-        run: node scripts/generate-community-data.mjs
+      - name: Build static site
+        run: node scripts/build.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact (www/ folder)
+      - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./www"
+          path: "./dist"
 
       - name: Deploy to GitHub Pages
         id: deployment

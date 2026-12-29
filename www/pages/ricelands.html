@@ -1,0 +1,45 @@
+<main class="page">
+    <div class="page-inner page-inner--wide">
+        <h1 class="page-title">Ricelands</h1>
+
+        <section class="content-section">
+            <h2 class="content-heading">Community desktops</h2>
+            <p>
+                Ricing is the practice of customizing the appearance and
+                layout of your desktop. Here you'll find screenshots of
+                desktop setups our members have put together using different
+                distributions, window managers, and desktop environments.
+            </p>
+            <div
+                class="rice-filters"
+                id="ricelands-filters"
+                role="group"
+                hidden
+                aria-label="Filter by distribution"
+            ></div>
+            {{gallery}}
+        </section>
+    </div>
+</main>
+
+<dialog
+    class="rice-viewer"
+    id="ricelands-viewer"
+    aria-labelledby="ricelands-viewer-caption"
+>
+    <div class="rice-viewer-toolbar">
+        <p id="ricelands-viewer-caption"></p>
+        <button
+            type="button"
+            class="rice-viewer-close"
+            id="ricelands-viewer-close"
+            aria-label="Close image viewer"
+            autofocus
+        >
+            &times;
+        </button>
+    </div>
+    <div class="rice-viewer-stage" id="ricelands-viewer-stage">
+        <img id="ricelands-viewer-image" alt="" />
+    </div>
+</dialog>
