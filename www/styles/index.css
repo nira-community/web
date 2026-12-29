@@ -153,76 +153,90 @@
 
 /* Homepage topics */
 .topics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 10px;
     margin-top: 20px;
 }
 
-.topic {
-    background: var(--bg);
-    color: #fff;
+.topic-banner {
+    display: grid;
     border: 1px solid var(--line);
-    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.topic[open] {
-    background: #fff;
-    color: var(--bg);
-    border-color: #fff;
+.topic {
+    align-self: center;
+    padding: 12px 18px;
 }
 
-.topic li:last-child {
-    opacity: 0.7;
+.topic-banner[data-ready] .topic {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms ease;
 }
 
-.topic summary {
-    padding: 14px 12px;
-    font-weight: 600;
+.topic-banner[data-ready] .topic.is-current {
+    visibility: visible;
+    opacity: 1;
+}
+
+.topic h3 {
+    margin: 0 0 3px;
+    color: white;
+    font-size: 1rem;
     line-height: 1.4;
-    text-align: center;
-    list-style: none;
+}
+
+.topic p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.topic-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 3px;
+}
+
+.topic-controls button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    border: 0;
+    padding: 0;
+    color: var(--muted);
+    background: none;
     cursor: pointer;
 }
 
-.topic summary::-webkit-details-marker {
-    display: none;
+.topic-dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+    opacity: 0.55;
 }
 
-.topic ul {
-    margin: 0 14px;
-    padding: 10px 0 14px;
-    border-top: 1px solid #0003;
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: inherit;
-    text-align: center;
-    list-style: none;
+.topic-dot:hover::before,
+.topic-dot[aria-current]::before {
+    background: white;
+    opacity: 1;
 }
 
-@supports (interpolate-size: allow-keywords) {
-    .topic::details-content {
-        interpolate-size: allow-keywords;
-        height: 0;
-        overflow: hidden;
-        transition: height 180ms ease, content-visibility 180ms allow-discrete;
-    }
-
-    .topic[open]::details-content {
-        height: auto;
-    }
+.topic-dot[aria-current]::before {
+    width: 18px;
+    border-radius: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .topic::details-content {
-        transition: none;
-    }
+.topic-controls button:hover {
+    color: white;
 }
 
-@media (max-width: 600px) {
-    .topics {
-        grid-template-columns: 1fr;
+@media (pointer: coarse) {
+    .topic-controls button {
+        width: 40px;
+        height: 40px;
     }
 }
 
