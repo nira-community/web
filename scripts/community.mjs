@@ -1,20 +1,26 @@
 import { readdir, readFile } from "node:fs/promises";
 
-async function records(directory) {
+export async function records(directory, validate) {
   const folder = new URL(`../www/data/${directory}/`, import.meta.url);
   const files = (await readdir(folder))
     .filter((name) => name.endsWith(".json"))
     .sort();
   return Promise.all(
     files.map(async (name) => {
-      const text = await readFile(new URL(name, folder), "utf8");
+      const text = await readFile(
+        new URL(encodeURIComponent(name), folder),
+        "utf8",
+      );
+      let record;
       try {
-        return JSON.parse(text);
+        record = JSON.parse(text);
       } catch (error) {
         throw new Error(`Invalid JSON in ${directory}/${name}`, {
           cause: error,
         });
       }
+      validate?.(record, name);
+      return record;
     }),
   );
 }
@@ -35,12 +41,14 @@ export async function desktops() {
     .filter(
       (entry) =>
         !entry.removed &&
+        typeof entry.image === "string" &&
         /^assets\/ricelands\/\d+\.(png|jpe?g|webp|gif)$/i.test(entry.image),
     )
+    .map((entry) => ({ ...entry, preview: entry.image }))
     .sort((a, b) => b.id.localeCompare(a.id, "en", { numeric: true }));
 }
 
-function escapeHtml(value) {
+export function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -55,10 +63,10 @@ function desktopCard(entry) {
   );
   return `<article class="featured-card rice-card" id="rice-${escapeHtml(entry.id)}">
     <a class="featured-media rice-open" href="${entry.image}" aria-label="Enlarge ${title}">
-        <img src="${entry.image}" alt="${title} screenshot" loading="lazy" decoding="async" />
+        <img src="${entry.preview}" alt="${title} screenshot" loading="lazy" decoding="async" />
     </a>
     <div class="featured-body">
-        <h3 class="featured-title">${title}</h3>
+        <h2 class="featured-title">${title}</h2>
         <p class="featured-author">by <span>${escapeHtml(entry.author)}</span></p>
         <div class="rice-tags">${tags.join("")}</div>
     </div>

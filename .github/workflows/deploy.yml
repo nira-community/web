@@ -24,6 +24,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare gallery thumbnails
+        run: |
+          if ! command -v magick && ! command -v convert; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+        continue-on-error: true
+
       - name: Build static site
         run: node scripts/build.mjs
 

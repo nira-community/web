@@ -128,7 +128,6 @@
     color: #0f1214;
     background-color: #ffffff;
     border-color: #ffffff;
-    outline: none;
 }
 
 /* featured projects (homepage) */
@@ -200,6 +199,7 @@
 }
 
 .arch-items li {
+    min-width: 0;
     padding: 3px 8px;
     border: 1px solid var(--line);
     font-size: 0.8rem;
@@ -242,9 +242,5 @@
 @media (max-width: 420px) {
     .content-section .dw-list {
         grid-template-columns: 1fr;
-    }
-
-    .page-media--main img {
-        max-width: 350px;
     }
 }

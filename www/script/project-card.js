@@ -63,7 +63,11 @@ export function createProjectCard(project, filterAuthor) {
   media.append(image);
 
   const body = createElement("div", "featured-body");
-  const title = createElement("h3", "featured-title", project.title);
+  const title = createElement(
+    filterAuthor ? "h2" : "h3",
+    "featured-title",
+    project.title,
+  );
   const author = createElement("p", "featured-author", "by ");
   if (filterAuthor) {
     const button = createElement("button", "author-btn", project.author);

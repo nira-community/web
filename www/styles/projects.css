@@ -1,7 +1,7 @@
 /* Project author filters */
 
 .author-btn {
-    padding: 0;
+    padding: 4px 0;
     border: 0;
     background: none;
     font: inherit;
@@ -15,7 +15,6 @@
 .author-btn:hover,
 .author-btn:focus-visible {
     color: #ffffff;
-    outline: none;
 }
 
 .library-filter {

@@ -1,3 +1,5 @@
+import { spawnSync } from "node:child_process";
+import { blogList } from "./blogs.mjs";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { desktops, gallery, projectUrls } from "./community.mjs";
 
@@ -37,6 +39,7 @@ const pages = [
   },
   {
     name: "blogs",
+    scripts: ["blogs"],
     title: "Blogs",
     description: "Technical articles written by members of the Nira community",
   },
@@ -58,10 +61,11 @@ function navigation(current) {
     .join("\n                    ");
 }
 
-const [layout, projects, entries] = await Promise.all([
+const [layout, projects, entries, blogs] = await Promise.all([
   readFile(new URL("layout.html", source), "utf8"),
   projectUrls(),
   desktops(),
+  blogList(),
 ]);
 
 async function buildPage(page) {
@@ -82,6 +86,7 @@ async function buildPage(page) {
     scripts: (page.scripts || [])
       .map((name) => `<script type="module" src="script/${name}.js"></script>`)
       .join("\n        "),
+    blogs,
     gallery: page.name === "ricelands" ? gallery(entries) : "",
   };
   const html = layout
@@ -111,6 +116,33 @@ for (const path of [
     filter: (file) => !file.endsWith("community-data.js"),
   });
 }
+// ImageMagick is optional. Keep full-size links even when previews are available.
+const converter = (
+  process.platform === "win32" ? ["magick"] : ["magick", "convert"]
+).find((command) =>
+  spawnSync(command, ["-version"]).stdout?.includes("ImageMagick"),
+);
+if (converter) {
+  for (const entry of entries) {
+    const preview = entry.image + ".preview.webp";
+    const result = spawnSync(
+      converter,
+      [
+        entry.image + "[0]",
+        "-thumbnail",
+        "800x500>",
+        "-strip",
+        "-quality",
+        "82",
+        preview,
+      ],
+      { cwd: output },
+    );
+    if (result.status === 0) entry.preview = preview;
+    else console.warn(`Using original for ${entry.image}`);
+  }
+}
+
 await writeFile(
   new URL("script/project-data.js", output),
   `export const PROJECTS = ${JSON.stringify(projects, null, 2)};\n`,

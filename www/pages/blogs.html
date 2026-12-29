@@ -1,48 +1,43 @@
 <main class="page">
     <div class="page-inner">
-        <h1 class="page-title">Blogs</h1>
+        <div class="blog-heading">
+            <h1 class="page-title">Blogs</h1>
+            <button class="action" id="submit-blog" type="button" aria-controls="blog-form" aria-expanded="false" hidden>
+                Submit a blog <span aria-hidden="true">+</span>
+            </button>
+            <noscript><a class="action" href="https://github.com/nira-community/web/new/main/www/data/blogs">Submit on GitHub ↗</a></noscript>
+        </div>
+        <p class="page-intro">Technical articles by members of Nira.</p>
 
-        <section class="content-section">
-            <h2 class="content-heading">Community blogs</h2>
-            <p>
-                Here are some articles our members have written about
-                the subjects they've been learning and working on.
-            </p>
-
-            <div class="blog-list">
-                <a
-                    class="blog-card"
-                    href="https://sanjay7178.github.io/blog/posts/remote-desktop-linux-x11-wayland/"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    <h3 class="blog-card-title">
-                        Remote Desktop on Linux: Why the Compositor Now
-                        Matters
-                    </h3>
-                    <p class="blog-card-meta">
-                        sanjay7178 &middot;
-                        <time datetime="2026-09-29"> Sep 29 2026</time>
-                    </p>
-                </a>
-                <a
-                    class="blog-card"
-                    href="https://winware31.blogspot.com/2026/10/inside-windows-io-manager-deep-dive.html"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    <h3 class="blog-card-title">
-                        Inside the Windows I/O Manager: Deep dive into
-                        how read I/O requests are initialized
-                    </h3>
-                    <p class="blog-card-meta">
-                        winware &middot;
-                        <time datetime="2026-10-11">Oct 11 2026</time>
-                    </p>
-                </a>
-
-                <!-- Copy the block above for each new blog -->
+        <form id="blog-form" action="https://github.com/nira-community/web/new/main/www/data/blogs" hidden>
+            <p>Share a published article. Review the generated file on GitHub and open a pull request. It will appear here after a maintainer merges it.</p>
+            <label>Article URL
+                <input name="url" type="url" placeholder="https://" required pattern="https://.+" title="Enter an HTTPS article link" />
+            </label>
+            <label>Title
+                <input name="title" required maxlength="200" />
+            </label>
+            <div class="blog-fields">
+                <label>Author
+                    <input name="author" required maxlength="80" />
+                </label>
+                <label>Publication date
+                    <input name="date" type="date" max="9999-12-31" required />
+                </label>
             </div>
-        </section>
+            <label>Tags (optional, comma-separated)
+                <input name="tags" placeholder="Linux, Networking" maxlength="120" />
+            </label>
+            <button class="action" type="submit">Continue on GitHub ↗</button>
+            <div id="blog-copy" hidden>
+                <label>If the GitHub editor is empty, paste this JSON into <strong id="blog-filename"></strong>
+                    <textarea readonly rows="9"></textarea>
+                </label>
+            </div>
+        </form>
+
+        <ul class="blog-list" aria-label="Articles">
+            {{blogs}}
+        </ul>
     </div>
 </main>
