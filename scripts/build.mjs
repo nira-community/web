@@ -48,7 +48,6 @@ const pages = [
     name: "partners",
     title: "Partners",
     description: "Communities Nira collaborates with",
-    scripts: ["partners"],
   },
 ];
 

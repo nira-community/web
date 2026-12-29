@@ -11,59 +11,10 @@
     border: 1px solid var(--line);
 }
 
-.partner-head {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
-}
-
-.partner-icon {
-    display: block;
-    flex: none;
-    width: 56px;
-    height: 56px;
-    background: var(--line);
-}
-
-.content-section .partner-title {
-    margin: 0;
+.partner-title {
+    margin: 0 0 10px;
     font-size: 1.15rem;
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink);
-}
-
-.content-section .partner-meta {
-    margin: 0;
-    font-size: var(--fs-xs);
-    color: var(--muted);
-}
-
-.partner-join {
-    display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid var(--line);
-    font-size: var(--fs-xs);
-    color: var(--ink);
-    text-decoration: none;
-    transition:
-        color 0.15s ease,
-        background-color 0.15s ease,
-        border-color 0.15s ease;
-}
-
-.partner-join:hover,
-.partner-join:focus-visible {
-    color: #0f1214;
-    background-color: #ffffff;
-    border-color: #ffffff;
-}
-
-.partner-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin-top: 16px;
-    font-size: var(--fs-xs);
 }
